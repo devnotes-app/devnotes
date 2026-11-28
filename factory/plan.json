@@ -1,0 +1,17 @@
+{
+  "release": "2026.12",
+  "jobs": [
+    { "job": "DEV-180-reading-time", "after": [] },
+    { "job": "DEV-181-post-search", "after": [] },
+    { "job": "DEV-182-rss-feed", "after": [] },
+    { "job": "DEV-183-related-posts", "after": [] },
+    { "job": "DEV-186-draft-preview", "after": [] },
+    { "job": "DEV-184-search-highlight", "after": ["DEV-181-post-search"] },
+    { "job": "DEV-185-tag-feeds", "after": ["DEV-182-rss-feed"] },
+    { "job": "DEV-188-dash-reading-time", "after": ["DEV-180-reading-time"] }
+  ],
+  "held": [
+    { "job": "DEV-187-purge-drafts",
+      "why": "risk high: deletes data. One job, one PR, a human approves." }
+  ]
+}
