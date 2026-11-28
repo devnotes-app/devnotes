@@ -1,5 +1,6 @@
 import { escapeHtml, formatDate } from '../lib/html';
 import type { Post } from '../db';
+import { readingMinutes } from '../lib/reading-time';
 import { tagLinks } from './tag-list';
 
 export function postRow(post: Post) {
@@ -10,6 +11,7 @@ export function postRow(post: Post) {
     <td><a href="/dashboard/posts/${post.id}">${escapeHtml(post.title)}</a></td>
     <td>${badge}</td>
     <td>${tagLinks(post.id)}</td>
+    <td>${readingMinutes(post.body)} min read</td>
     <td>${formatDate(post.updated_at)}</td>
   </tr>`;
 }
@@ -44,6 +46,7 @@ export function dashboardPage(title: string, rows: string) {
       <th>Title</th>
       <th>Status</th>
       <th>Tags</th>
+      <th>Read</th>
       <th>Updated</th>
     </tr></thead>
     <tbody>${rows}</tbody>
