@@ -1,0 +1,11 @@
+<%- include('header', { title: 'Notes' }) %>
+<h1>Notes<% if (tag) { %> tagged “<%= tag %>”<% } %></h1>
+<% if (notes.length === 0) { %>
+  <p class="muted">No notes yet.</p>
+<% } %>
+<ul class="items">
+  <% for (const note of notes) { %>
+    <li><a href="/notes/<%= note.id %>"><%= note.title %></a> <span class="meta"><%= note.created_at %></span></li>
+  <% } %>
+</ul>
+<%- include('footer') %>

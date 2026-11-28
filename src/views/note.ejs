@@ -1,0 +1,7 @@
+<%- include('header', { title: note.title }) %>
+<article>
+  <h1><%= note.title %></h1>
+  <p><% for (const t of tags) { %><a class="tag" href="/notes?tag=<%= encodeURIComponent(t) %>"><%= t %></a><% } %></p>
+  <%- markdown(note.body) %>
+</article>
+<%- include('footer') %>

@@ -1,0 +1,7 @@
+<%- include('header', { title: post.title }) %>
+<article>
+  <h1><%= post.title %></h1>
+  <p class="meta">Slug: <%= post.slug %> · <%= post.updated_at %></p>
+  <%- markdown(post.body) %>
+</article>
+<%- include('footer') %>

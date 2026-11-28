@@ -1,0 +1,37 @@
+import express, { type ErrorRequestHandler } from 'express';
+import { fileURLToPath } from 'node:url';
+import { db } from './db';
+import { renderMarkdown } from './lib/markdown';
+import { noteRoutes } from './routes/notes';
+import { postRoutes } from './routes/posts';
+
+export function createApp() {
+  const app = express();
+  app.set('view engine', 'ejs');
+  app.set('views', fileURLToPath(new URL('./views', import.meta.url)));
+  app.locals.markdown = renderMarkdown; // views call markdown(body)
+  app.use(express.urlencoded({ extended: false }));
+
+  app.get('/', (_req, res) => res.redirect('/posts'));
+  app.use(noteRoutes(db));
+  app.use(postRoutes());
+
+  app.use((_req, res) => {
+    res.status(404).render('404');
+  });
+  // Errors never show a stack trace to the reader.
+  const onError: ErrorRequestHandler = (err, _req, res, _next) => {
+    console.error(err);
+    res.status(500).send('Something went wrong.');
+  };
+  app.use(onError);
+  return app;
+}
+
+if (!process.env.VITEST) {
+  const port = Number(process.env.PORT ?? 3000);
+  createApp().listen(port, (err) => {
+    if (err) throw err;
+    console.log(`devnotes listening on http://localhost:${port}`);
+  });
+}

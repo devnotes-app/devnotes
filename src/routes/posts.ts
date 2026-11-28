@@ -1,0 +1,27 @@
+import { Router } from 'express';
+import { insertPost, listPublished, postBySlug, type Post } from '../db';
+import { slugify } from '../lib/slugify';
+
+export function postRoutes() {
+  const router = Router();
+
+  router.get('/posts', (req, res) => {
+    res.render('posts', { posts: listPublished.all() as Post[] });
+  });
+
+  router.post('/posts', (req, res) => {
+    const { title, body } = req.body;
+    if (typeof title !== 'string' || !slugify(title)) return res.status(400).send('A title is required.');
+    const slug = slugify(title);
+    insertPost.run({ slug, title, body: typeof body === 'string' ? body : '' });
+    res.redirect(`/posts/${slug}`);
+  });
+
+  router.get('/posts/:slug', (req, res) => {
+    const post = postBySlug.get(req.params.slug) as Post | undefined;
+    if (!post) return res.status(404).render('404');
+    res.render('post', { post });
+  });
+
+  return router;
+}

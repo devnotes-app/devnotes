@@ -1,0 +1,8 @@
+<%- include('header', { title: 'Posts' }) %>
+<h1>Posts</h1>
+<ul class="items">
+  <% for (const post of posts) { %>
+    <li><a href="/posts/<%= post.slug %>"><%= post.title %></a> <span class="meta">/posts/<%= post.slug %> · <%= post.updated_at %></span></li>
+  <% } %>
+</ul>
+<%- include('footer') %>
