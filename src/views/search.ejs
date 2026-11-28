@@ -1,0 +1,16 @@
+<%- include('header', { title: 'Search' }) %>
+<h1>Search<% if (q) { %>: <%= q %> · <%= posts.length %> post<%= posts.length === 1 ? '' : 's' %><% } %></h1>
+<form action="/search"><input name="q" value="<%= q %>" aria-label="Search posts"> <button>Search</button></form>
+<% if (posts.length === 0) { %>
+<p class="muted">No posts found.</p>
+<% } else { %>
+<table>
+  <thead><tr><th>Title</th><th>Updated</th></tr></thead>
+  <tbody>
+  <% for (const post of posts) { %>
+    <tr><td><a href="/posts/<%= post.slug %>"><%= post.title %></a></td><td><%= formatDate(post.updated_at) %></td></tr>
+  <% } %>
+  </tbody>
+</table>
+<% } %>
+<%- include('footer') %>

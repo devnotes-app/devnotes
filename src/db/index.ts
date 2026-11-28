@@ -92,6 +92,11 @@ export const listPosts = db.prepare(
 
 export const getPost = db.prepare('SELECT * FROM posts WHERE id = ?');
 
+// Published posts whose title contains the text. LIKE ignores ASCII case (DEV-181).
+export const searchPosts = db.prepare(
+  "SELECT * FROM posts WHERE status = 'published' AND title LIKE ? ESCAPE '\\' ORDER BY updated_at DESC",
+);
+
 export const listPublished = db.prepare(
   "SELECT * FROM posts WHERE status = 'published' ORDER BY updated_at DESC",
 );
