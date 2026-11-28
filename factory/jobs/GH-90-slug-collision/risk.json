@@ -1,0 +1,10 @@
+{
+  "job": "GH-90-slug-collision",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One route, covered by tests",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/routes/posts.ts"]
+}
