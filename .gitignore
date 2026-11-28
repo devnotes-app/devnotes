@@ -11,3 +11,5 @@ playwright-report/
 factory/jobs/*/approval.md
 factory/jobs/*/run/
 factory/triage/
+factory/ledger.csv
+factory/jobs/*/events

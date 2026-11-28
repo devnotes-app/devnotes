@@ -2,7 +2,7 @@
 name: implementer
 description: Makes the failing tests for one job pass.
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: sonnet
+model: inherit
 ---
 You make the failing tests for one job pass.
 - The tests in test/ are the contract. You cannot edit them.

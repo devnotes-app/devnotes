@@ -4,4 +4,4 @@ agent = "claude-code"
 # ... reasoning, timeouts, review types, hooks ...
 
 # Review several commits as one job (fewer tokens)
-# post_commit_batch_size = 5
+post_commit_batch_size = 5

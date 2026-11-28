@@ -3,4 +3,14 @@ concurrency: 3       # jobs building at once
 staging: staging     # the branch every job in a release merges into
 base_port: 3000      # DEV-181 gets 3081, DEV-182 gets 3082
 max_budget_usd: 5    # per worker run, passed to claude -p
+max_turns: 80        # per worker run, passed to claude -p
 dashboard_port: 4000
+
+# Models by intake risk, read by factory/bin/model.sh.
+# No risk.json counts as high.
+build_low: sonnet
+build_medium: sonnet
+build_high: opus
+review_low: haiku
+review_medium: sonnet
+review_high: opus

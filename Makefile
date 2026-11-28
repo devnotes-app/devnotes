@@ -67,10 +67,14 @@ tests-locked: ## Fail if test/ or evidence.json changed
 	     test/ factory/jobs/$(JOB)/evidence.json \
 	  || { echo "tests changed after they were locked"; exit 1; }
 
-.PHONY: review fix
+.PHONY: review fix metrics
 
-review: ## AI review of every commit on this branch
-	roborev review --branch --wait
+review: ## AI review of this branch. The model follows intake's risk
+	@m=$$(bash factory/bin/model.sh review $(JOB)); \
+	echo "roborev review --branch --wait --model $$m"; \
+	if roborev review --branch --wait --model $$m; \
+	then bash factory/bin/event.sh $(JOB) review-pass; \
+	else bash factory/bin/event.sh $(JOB) review-fail; exit 1; fi
 
 fix: ## Let the agent fix review findings, 3 rounds max
 	roborev refine --max-iterations 3
@@ -90,3 +94,8 @@ dashboard: ## The factory dashboard on localhost:4000
 
 afk: ## Run the factory AFK in a Sandcastle sandbox (Docker)
 	npx tsx .sandcastle/main.ts
+
+LEDGER ?= factory/ledger.csv
+
+metrics: ## Cost, time and rework per job, from the ledger
+	@node factory/metrics.mjs $(LEDGER)
