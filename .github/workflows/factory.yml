@@ -1,0 +1,34 @@
+name: factory
+on:
+  issues:
+    types: [labeled]
+  repository_dispatch:
+    types: [jira-ready]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  build:
+    if: >-
+      github.event_name == 'repository_dispatch' ||
+      github.event.label.name == 'ai-ready'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: make setup && npx playwright install-deps chromium
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: >-
+            /factory run
+            ${{ github.event.client_payload.key || github.event.issue.number }}
+          claude_args: "--max-turns 30 --allowedTools Bash,Read,Edit,Write,Grep,Glob"

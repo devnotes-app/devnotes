@@ -1,0 +1,42 @@
+name: intake
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm install -g @anthropic-ai/claude-code
+      - name: Intake agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          N: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          job=factory/jobs/issue-$N; mkdir -p $job
+          printf '# %s\n\n%s\n' "$TITLE" "$BODY" > $job/ticket.md
+          claude -p "Use the intake agent on $job." \
+            --allowedTools "Read,Grep,Glob,Write" --max-turns 15
+          jq -r .verdict $job/risk.json > verdict.txt
+          cp $job/verdict.md verdict.md
+      - name: Label or ask
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_TOKEN }}  # not github.token
+          N: ${{ github.event.issue.number }}
+        run: |
+          if [ "$(cat verdict.txt)" = accept ]; then
+            gh issue edit $N --add-label ai-ready
+          else
+            gh issue comment $N --body-file verdict.md
+          fi
