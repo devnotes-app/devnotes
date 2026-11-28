@@ -1,0 +1,7 @@
+{
+  "page": "/posts",
+  "name": "posts",
+  "checks": [
+    { "text": "Feed", "count": 1 }
+  ]
+}
