@@ -103,15 +103,25 @@ LEDGER ?= factory/ledger.csv
 metrics: ## Cost, time and rework per job, from the ledger
 	@node factory/metrics.mjs $(LEDGER)
 
-.PHONY: sales draft
+.PHONY: sales marketing support company monday
 
 sales: ## Sales desk: new HubSpot leads -> Gmail drafts
 	mkdir -p sales/out
-	MSYS_NO_PATHCONV=1 claude -p "/sales" \
-	  --max-turns 60 --max-budget-usd 5 \
+	bash factory/bin/run.sh sales "/sales" \
 	  --allowedTools "Read,Grep,Glob,Write,WebFetch,mcp__hubspot,Bash(make draft:*)" \
-	  --disallowedTools "mcp__hubspot__manage_crm_objects" \
-	  | tee sales/out/last-run.log
+	  --disallowedTools "mcp__hubspot__manage_crm_objects"
+
+marketing: ## Marketing desk: PostHog -> drafts + approval tickets
+	bash factory/bin/run.sh marketing "/marketing" \
+	  --allowedTools "Read,Grep,Glob,Write,mcp__posthog,mcp__hubspot,mcp__atlassian"
+
+support: ## Support desk: draft replies for every open ticket
+	bash factory/bin/run.sh support "Use the support agent on every open ticket." \
+	  --allowedTools "Read,Grep,Glob,mcp__hubspot,mcp__atlassian"
+
+company: sales marketing support ## One pass of every desk
+
+.PHONY: draft
 
 draft: ## make draft LEAD=<contact id>: one Gmail draft, never sent
 	@[ -n "$(LEAD)" ] || { echo "LEAD is required"; exit 1; }

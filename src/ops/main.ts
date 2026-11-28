@@ -23,8 +23,8 @@ function onDealWon(dealId: string): DealResult {
   } catch {
     return 'duplicate';
   }
-  const run = spawn('claude', ['-p', `/onboard ${dealId}`, '--output-format', 'json',
-    '--max-turns', '40', '--max-budget-usd', '3',
+  // Through the one door: caps from factory/limits.yaml, a run log in logs/runs/.
+  const run = spawn('bash', ['factory/bin/run.sh', 'ops', `/onboard ${dealId}`,
     '--allowedTools', tools, '--disallowedTools', denied],
   { stdio: ['ignore', log, log] });
   run.on('error', (err) => console.error(`deal ${dealId}: ${err.message}`));

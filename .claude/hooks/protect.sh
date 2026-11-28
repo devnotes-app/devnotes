@@ -9,7 +9,8 @@ spine='factory\W+(bin\W|config\.yaml|backlog\.md|ledger|metrics\.mjs)'
 triage='factory\W+triage\.schema\.json|agents\W+triage\.md'
 sales='\.claude\W+skills\W+(sales|onboard)\W|sales\W+gmail-draft\.mjs'
 audit='logs\W+audit'
-if grep -qE "$gate|$camera|$merge|$spine|$triage|$sales|$audit" <<< "$file"; then
+limits='factory\W+(limits\.yaml|monday\.mjs)'
+if grep -qE "$gate|$camera|$merge|$spine|$triage|$sales|$audit|$limits" <<< "$file"; then
   echo "Blocked: gates, camera, merge rules, the spine and the sales guard are not yours." >&2
   echo "Ask the human to change them." >&2
   exit 2

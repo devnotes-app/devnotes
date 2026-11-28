@@ -1,0 +1,11 @@
+# Limits for factory/bin/run.sh. A human edits this file.
+# Per run: --max-budget-usd and --max-turns. Per week: a hard stop.
+weekly_usd: 60
+sales_usd: 5
+sales_turns: 60
+marketing_usd: 3
+marketing_turns: 40
+ops_usd: 3
+ops_turns: 40
+support_usd: 2
+support_turns: 30
