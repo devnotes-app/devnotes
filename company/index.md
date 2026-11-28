@@ -9,5 +9,6 @@ Start here. Open only the files the task needs.
 - [Voice](voice.md): how we write
 - [Approvals](approvals.md): what needs a human. Always loaded
 - [New lead](processes/new-lead.md): first email to draft reply
+- [Sales](processes/sales.md): new leads, what we never do
 - [Support](processes/support.md): answering clients, filing bugs
 - [Onboarding](processes/onboarding.md): deal won to first invoice
