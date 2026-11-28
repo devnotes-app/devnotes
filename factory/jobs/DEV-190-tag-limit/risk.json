@@ -1,0 +1,10 @@
+{
+  "job": "DEV-190-tag-limit",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One function, covered by tests",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/lib/tags.ts"]
+}
