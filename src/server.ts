@@ -6,6 +6,7 @@ import { noteRoutes } from './routes/notes';
 import { postRoutes } from './routes/posts';
 import { tagRoutes } from './routes/tags';
 import { dashboardRoutes } from './routes/dashboard';
+import { feedRoutes } from './routes/feed';
 
 export function createApp() {
   const app = express();
@@ -19,6 +20,7 @@ export function createApp() {
   app.use(postRoutes());
   app.use(tagRoutes());
   app.use(dashboardRoutes());
+  app.use(feedRoutes());
 
   app.use((_req, res) => {
     res.status(404).render('404');
