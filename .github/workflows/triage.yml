@@ -7,6 +7,11 @@ permissions:
   contents: read
   issues: write
 
+# One signal at a time, so the second sees the first one's issue.
+concurrency:
+  group: triage
+  cancel-in-progress: false
+
 jobs:
   triage:
     runs-on: ubuntu-latest
@@ -17,12 +22,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci && npm install -g @anthropic-ai/claude-code
-      - name: Signal
+      - name: Signal and open issues
         env:
+          GH_TOKEN: ${{ github.token }}
           SIGNAL: ${{ toJSON(github.event.client_payload) }}
         run: |
           mkdir -p factory/triage
           printf '%s\n' "$SIGNAL" > factory/triage/signal.json
+          gh issue list --label prod-error --state open \
+            --json number,title,body > factory/triage/open.json
       - name: Triage agent
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
