@@ -35,3 +35,13 @@ export function renderMarkdown(source: string): string {
     })
     .join('\n');
 }
+
+// Markdown to plain text, for places that are not HTML (link previews).
+export function toPlainText(source: string): string {
+  return source
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+}
