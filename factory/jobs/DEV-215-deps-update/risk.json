@@ -1,0 +1,11 @@
+{
+  "job": "DEV-215-deps-update",
+  "verdict": "accept",
+  "risk": "low",
+  "lane": "fleet",
+  "reasons": [
+    "npm update inside the ranges package.json already allows",
+    "Proven by make check: no new tests needed"
+  ],
+  "touches": ["package-lock.json"]
+}
