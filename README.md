@@ -40,6 +40,8 @@ Add-Content $PROFILE '$env:Path = "C:\Program Files\Git\bin;$env:Path"'
 
 Install Node.js LTS (for example from nodejs.org, with nvm, or with your package manager). Git, make and bash are usually there already; on macOS, `xcode-select --install` provides them.
 
+macOS ships GNU make 3.81, which runs every target but ignores `.SHELLFLAGS` (the strict bash flags need make 3.82 or newer). For the same behaviour as Windows and CI, `brew install make` and run `gmake`.
+
 ## Run it
 
 ```bash
@@ -86,6 +88,7 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
 - `make worktree-add` fetches `origin/main`, so it needs a remote called `origin` (a clone has one).
 - `make review` and `make fix` need [roborev](https://roborev.io) installed and set up with `roborev init --agent claude-code`.
 - `make evidence` needs Playwright's Chromium (`npx playwright install chromium`, part of `make setup` from ep09 on), a `.env` with a free `PORT`, and roborev for the review step in `STEP=after`. It's meant to run inside a job worktree named after the job, for example `../devnotes-wt/DEV-162-draft-badge`.
+- `factory/jobs/DEV-162-draft-badge/evidence/` keeps the before and after screenshots from a real run. `report.md` and the run logs are written by `make evidence` on your machine and aren't committed.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
