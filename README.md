@@ -2,7 +2,7 @@
 
 devnotes is a small notes and blog web app written in Node.js and TypeScript (Express 5, SQLite through better-sqlite3, EJS views, Vitest, ESLint).
 
-It's the companion repo for the YouTube course **"AI Software Factory: Zero to Hero"**. The course builds an AI software factory around this app one episode at a time: a Makefile gate, Claude Code hooks, git worktrees, intake and spec-writer agents, a test lock, roborev reviews, Playwright evidence, an approver with a merge gate, and a release factory that builds a whole work order in parallel. Each episode's end state is an annotated git tag, so you can check out exactly what an episode shows on screen.
+It's the companion repo for the YouTube course **"AI Software Factory: Zero to Hero"**. The course builds an AI software factory around this app one episode at a time: a Makefile gate, Claude Code hooks, git worktrees, intake and spec-writer agents, a test lock, roborev reviews, Playwright evidence, an approver with a merge gate, a release factory that builds a whole work order in parallel, and AFK runs in a Sandcastle sandbox and GitHub Actions. Each episode's end state is an annotated git tag, so you can check out exactly what an episode shows on screen.
 
 ## Requirements
 
@@ -83,6 +83,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 09 Make your AI prove it works | `ep09` | Playwright (`playwright.config.ts`, `e2e/evidence.spec.ts`), `make evidence STEP=before\|after` with `factory/evidence.sh` and `factory/report.mjs` (a WROTE / RAN / OBSERVED report), an evidence rule in the Stop gate, the `/dashboard/posts` page and the DEV-162 job (Draft badge) |
 | 10 Should AI be allowed to merge to main? | `ep10` | `.claude/agents/approver.md`, `factory/rules.sh` (risk rules), `make merge` with `factory/merge.sh` (approval pinned to the PR head, `make check` on the merged result in a scratch worktree, exit 3 + `needs-human` label to escalate, `gh pr merge --match-head-commit`), the `PreToolUse` Bash hook `.claude/hooks/no-merge.sh`, `tests-locked` scoped to the job's own evidence.json; the DEV-170 job (one escape function) and the DEV-174 job (tags column in the dashboard) |
 | 11 My AI factory builds a whole release while I sleep | `ep11` | `factory/config.yaml`, `factory/backlog.md`, the planner and merger agents, the factory skill (`/factory run`, `/factory run JOB`, `/factory approve`), the spine `factory/bin/jobs.sh`, `route.sh`, `checks.sh`, `make dashboard`, `make worktree-add ... BASE=staging`, `protect.sh` guarding the spine, evidence checks without a table row, and release 2026.12 (DEV-180 to DEV-189; DEV-187 is held) |
+| 12 Run your AI factory AFK, safely | `ep12` | Sandcastle (`.sandcastle/` with a Docker sandbox, `merge-to-head`, `make afk`), GitHub Actions (`ci.yml` running `make check`, `roborev.yml` from `roborev init gh-action`, `factory.yml` on the `ai-ready` label or a Jira `repository_dispatch`, `intake.yml` with a `FACTORY_TOKEN`), `protect.sh` guards `.github/` and `.sandcastle/`; the DEV-190 job (at most 5 tags per post) |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -94,6 +95,8 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
 - `make evidence` needs Playwright's Chromium (`npx playwright install chromium`, part of `make setup` from ep09 on), a `.env` with a free `PORT`, and roborev for the review step in `STEP=after`. It's meant to run inside a job worktree named after the job, for example `../devnotes-wt/DEV-162-draft-badge`.
 - `make merge` needs the GitHub CLI (`gh`, logged in with `gh auth login`), a remote called `origin` on GitHub, and a `needs-human` label (`gh label create needs-human`). Run it inside the job's worktree after pushing. `approval.md` is written by the approver agent and is gitignored.
 - `/factory run` needs Claude Code (`claude -p`) and roborev for the workers, a `staging` branch and a `.env` in the main checkout. `make dashboard` needs only Node (http://localhost:4000). Each worker's `run/` folder (`result.json`, logs) is gitignored.
+- `make afk` needs Docker Desktop (or Podman), the image built with `npx sandcastle docker build-image`, and `.sandcastle/.env` with `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) and `GH_TOKEN` (copy `.sandcastle/.env.example`; `.env` stays gitignored).
+- The workflows in `.github/workflows/` need the repository secrets `ANTHROPIC_API_KEY` and `FACTORY_TOKEN`. `ci.yml` needs none.
 - `factory/jobs/DEV-162-draft-badge/evidence/` keeps the before and after screenshots from a real run. `report.md` and the run logs are written by `make evidence` on your machine and aren't committed.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
