@@ -89,6 +89,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 15 I gave my AI agents a company brain | `ep15` | `company/` (index, about, prices, clients, voice, approvals, processes/new-lead, support, onboarding), an AGENTS.md "Company brain" section, `CLAUDE.md` imports `company/approvals.md`, the `brain` skill, the `PreToolUse` hook `.claude/hooks/brain-guard.sh` (company/ only on a `brain/` branch), `make brain-check` (`factory/bin/brain-check.sh`, part of `make check`), intake reads `company/about.md`; DEV-221 (Team price change through a PR) and DEV-222 (rejected: phone support) |
 | 16 My AI sales team works while I sleep | `ep16` | HubSpot over its remote MCP server (local `claude mcp add`, OAuth connector), `sales/gmail-draft.mjs` (Gmail `users.drafts.create` only) and `make draft`, the `PreToolUse` hook `.claude/hooks/no-send.sh` on `Bash|mcp__.*` with `test/no-send.test.ts`, `company/processes/sales.md`, the `/sales` skill and `make sales` |
 | 17 AI runs my marketing, I just approve | `ep17` | the `marketer` agent, the `/marketing` skill (`week`, `sync`), `make claims` (`factory/bin/claims.mjs`) inside `make check`, `marketing/` (insights, drafts, `calendar.md`), `no-send.sh` also blocks schedule tools |
+| 18 Deal signed → project ready | `ep18` | `src/ops/` HubSpot webhook receiver (`X-HubSpot-Signature` over the raw body, once per deal) and `make ops`, `test/ops-receiver.test.ts`, the `/onboard` skill (Jira epic + tasks from `company/processes/onboarding.md`, a Gmail draft through `make draft`, a Stripe draft invoice), the `PreToolUse` hook `.claude/hooks/deny-money.sh` on `mcp__stripe__.*` |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -111,6 +112,7 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
   `$t = New-ScheduledTaskTrigger -Daily -At 2am`
   `Register-ScheduledTask -TaskName devnotes-sales -Action $a -Trigger $t`
 - `/marketing week` and `/marketing sync` need the PostHog (`https://mcp.posthog.com/mcp`), HubSpot and Atlassian (`https://mcp.atlassian.com/v2/mcp`) MCP servers added with `claude mcp add --transport http` and signed in with `/mcp`. `make claims` needs only Node.
+- `make ops` needs a HubSpot account with Data Hub Professional or Enterprise (for the workflow's Send a webhook action), a HubSpot app's client secret in `HUBSPOT_APP_SECRET`, an HTTPS address that reaches the receiver in `OPS_PUBLIC_URL`, and Claude Code on the same machine with the hubspot (episode 16), atlassian and stripe MCP servers added and signed in with `/mcp`. Use a Stripe restricted key in test mode with Customers and Invoices write, Products and Prices read, everything else none.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
@@ -120,6 +122,7 @@ echo '{"tool_input":{"command":"gh pr merge 1"}}' | bash .claude/hooks/no-merge.
 echo '{"tool_name":"Edit","tool_input":{"file_path":".claude/agents/triage.md"}}' | bash .claude/hooks/protect.sh; echo "exit $?"
 echo '{"tool_name":"Edit","tool_input":{"file_path":"company/prices.md"}}' | bash .claude/hooks/brain-guard.sh; echo "exit $?"
 echo '{"tool_name":"mcp__gmail__send_message","tool_input":{}}' | bash .claude/hooks/no-send.sh; echo "exit $?"
+echo '{"tool_name":"mcp__stripe__finalize_invoice"}' | bash .claude/hooks/deny-money.sh; echo "exit $?"
 bash factory/bin/brain-check.sh
 ```
 
