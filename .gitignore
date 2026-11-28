@@ -13,3 +13,4 @@ factory/jobs/*/run/
 factory/triage/
 factory/ledger.csv
 factory/jobs/*/events
+sales/out/

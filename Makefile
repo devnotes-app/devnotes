@@ -103,7 +103,15 @@ LEDGER ?= factory/ledger.csv
 metrics: ## Cost, time and rework per job, from the ledger
 	@node factory/metrics.mjs $(LEDGER)
 
-.PHONY: draft
+.PHONY: sales draft
+
+sales: ## Sales desk: new HubSpot leads -> Gmail drafts
+	mkdir -p sales/out
+	MSYS_NO_PATHCONV=1 claude -p "/sales" \
+	  --max-turns 60 --max-budget-usd 5 \
+	  --allowedTools "Read,Grep,Glob,Write,WebFetch,mcp__hubspot,Bash(make draft:*)" \
+	  --disallowedTools "mcp__hubspot__manage_crm_objects" \
+	  | tee sales/out/last-run.log
 
 draft: ## make draft LEAD=<contact id>: one Gmail draft, never sent
 	@[ -n "$(LEAD)" ] || { echo "LEAD is required"; exit 1; }
