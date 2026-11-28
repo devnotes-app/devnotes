@@ -1,6 +1,6 @@
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: help setup test lint typecheck check worktree-add worktree-remove
+.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "%-16s %s\n", $$1, $$2 }' Makefile
@@ -34,3 +34,13 @@ worktree-add: ## make worktree-add NAME=DEV-141-tags PORT=3001
 worktree-remove: ## make worktree-remove NAME=DEV-141-tags
 	git worktree remove $(WT)/$(NAME)
 	git branch -d $(NAME)
+
+JOBS := factory/jobs
+
+factory-new: ## make factory-new SLUG=DEV-147-export-md
+	@[ -n "$(SLUG)" ] || { echo "SLUG is required"; exit 1; }
+	@[ ! -e $(JOBS)/$(SLUG) ] || { echo "$(SLUG) exists"; exit 1; }
+	mkdir -p $(JOBS)/$(SLUG)
+	cp factory/templates/spec.template.md $(JOBS)/$(SLUG)/spec.md
+	echo new > $(JOBS)/$(SLUG)/status
+	@echo "created $(JOBS)/$(SLUG)"

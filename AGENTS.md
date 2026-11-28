@@ -26,3 +26,11 @@ Run it before you say a task is finished.
 - Before editing, check open PRs for the same files:
   `gh pr list` then `gh pr diff <n> --name-only`.
 - If another PR touches your files, say so before you start.
+
+## Factory jobs
+- Every ticket gets a folder: factory/jobs/<KEY>-<slug>/
+- status is one of: new, needs-info, rejected,
+  accepted, specced, building, done.
+- Never build a job unless status is specced
+  and Open questions in spec.md is empty.
+- risk.json is written by intake. Never edit it by hand.
