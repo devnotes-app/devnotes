@@ -42,3 +42,10 @@ Run it before you say a task is finished.
 - A test that looks wrong is a question for the human,
   not something to edit. Stop and explain.
 - Final reports label every claim WROTE, RAN or OBSERVED.
+
+## Review
+- Order: make check until green, then commit with the ticket key.
+- Then make review. roborev reviews every commit on the branch.
+- If it fails, run make fix. It stops after 3 rounds.
+- Still failing after that? Stop and hand the job to the human.
+- Never edit REVIEW.md or .roborev.toml to make a review pass.

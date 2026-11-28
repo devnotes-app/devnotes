@@ -62,3 +62,11 @@ tests-locked: ## Fail if test/ changed since stage-build
 	@[ ! -f factory/tests-base ] \
 	  || git diff --quiet $$(cat factory/tests-base) -- test/ \
 	  || { echo "test/ changed after the tests were locked"; exit 1; }
+
+.PHONY: review fix
+
+review: ## AI review of every commit on this branch
+	roborev review --branch --wait
+
+fix: ## Let the agent fix review findings, 3 rounds max
+	roborev refine --max-iterations 3
