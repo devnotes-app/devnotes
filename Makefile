@@ -1,12 +1,13 @@
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new
+.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new evidence
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "%-16s %s\n", $$1, $$2 }' Makefile
 
-setup: ## Install dependencies
+setup: ## Install dependencies and the test browser
 	npm ci
+	npx playwright install chromium
 
 test: ## Run the unit tests
 	npx vitest run
@@ -57,11 +58,13 @@ stage-build: ## Lock test/ for the implementer
 	  || { echo "commit the tests first"; exit 1; }
 	@git rev-parse HEAD > factory/tests-base
 	@echo build > factory/stage
+	@$(MAKE) evidence STEP=before
 
-tests-locked: ## Fail if test/ changed since stage-build
+tests-locked: ## Fail if test/ or evidence.json changed
 	@[ ! -f factory/tests-base ] \
-	  || git diff --quiet $$(cat factory/tests-base) -- test/ \
-	  || { echo "test/ changed after the tests were locked"; exit 1; }
+	  || git diff --quiet $$(cat factory/tests-base) -- \
+	     test/ 'factory/jobs/*/evidence.json' \
+	  || { echo "tests changed after they were locked"; exit 1; }
 
 .PHONY: review fix
 
@@ -70,3 +73,8 @@ review: ## AI review of every commit on this branch
 
 fix: ## Let the agent fix review findings, 3 rounds max
 	roborev refine --max-iterations 3
+
+JOB ?= $(notdir $(CURDIR))
+
+evidence: ## Screenshots + report: STEP=before|after
+	bash factory/evidence.sh $(JOB) $(or $(STEP),after)

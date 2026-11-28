@@ -8,6 +8,18 @@ if [ "$(cat factory/stage 2>/dev/null)" = tests ]; then
   exit 0
 fi
 
+# Build stage: no passing evidence for the latest code, no stop.
+if [ "$(cat factory/stage 2>/dev/null)" = build ]; then
+  rep="factory/jobs/$(basename "$PWD")/evidence/report.md"
+  code=$(git log -1 --format=%h -- src/)
+  if ! grep -q "^Commit: $code · Result: PASS" "$rep" 2>/dev/null; then
+    grep -q '"stop_hook_active": *true' <<< "$input" && exit 1
+    echo "No passing evidence for $code. Run make evidence," >&2
+    echo "then read $rep." >&2
+    exit 2
+  fi
+fi
+
 if out=$(make check 2>&1); then
   exit 0
 fi

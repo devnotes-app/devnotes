@@ -49,3 +49,10 @@ Run it before you say a task is finished.
 - If it fails, run make fix. It stops after 3 rounds.
 - Still failing after that? Stop and hand the job to the human.
 - Never edit REVIEW.md or .roborev.toml to make a review pass.
+
+## Evidence
+- Every job with a user-visible change ends with make evidence.
+- report.md is written by factory/report.mjs, never by an agent.
+- WROTE comes from git. RAN comes from exit codes.
+- OBSERVED comes from screenshots and Playwright checks.
+- No PASS for the latest src/ commit means the job is not done.

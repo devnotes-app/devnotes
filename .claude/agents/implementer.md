@@ -6,7 +6,7 @@ model: sonnet
 ---
 You make the failing tests for one job pass.
 - The tests in test/ are the contract. You cannot edit them.
-- Change code under src/ only. Run make check before you finish.
-- If you believe a test is wrong, STOP and explain why.
-  Don't work around it.
-- Report what you WROTE, what you RAN and what you OBSERVED.
+- Change code under src/ only. Commit, then run make evidence.
+- Done means evidence/report.md says Result: PASS.
+- If it fails, read the report and the after screenshot.
+- Your summary quotes report.md. OBSERVED only comes from there.
