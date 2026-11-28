@@ -1,6 +1,6 @@
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new evidence merge
+.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new evidence merge dashboard
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "%-16s %s\n", $$1, $$2 }' Makefile
@@ -22,12 +22,13 @@ check: lint typecheck test tests-locked ## Everything CI runs
 	@echo "check: all gates passed"
 
 WT := ../devnotes-wt
+BASE ?= origin/main
 
-worktree-add: ## make worktree-add NAME=DEV-141-tags PORT=3001
+worktree-add: ## make worktree-add NAME=DEV-141-tags PORT=3001 [BASE=staging]
 	@[ -n "$(NAME)" ] || { echo "NAME is required"; exit 1; }
 	@[ -n "$(PORT)" ] || { echo "PORT is required"; exit 1; }
 	git fetch origin main
-	git worktree add $(WT)/$(NAME) -b $(NAME) origin/main
+	git worktree add $(WT)/$(NAME) -b $(NAME) $(BASE)
 	cp .env $(WT)/$(NAME)/.env
 	sed -i.bak 's/^PORT=.*/PORT=$(PORT)/' $(WT)/$(NAME)/.env && rm $(WT)/$(NAME)/.env.bak
 	$(MAKE) -C $(WT)/$(NAME) setup
@@ -81,3 +82,6 @@ evidence: ## Screenshots + report: STEP=before|after
 
 merge: ## Merge gate for this job's PR. Exit 3: a human decides
 	bash factory/merge.sh $(JOB)
+
+dashboard: ## The factory dashboard on localhost:4000
+	node factory/dashboard.mjs

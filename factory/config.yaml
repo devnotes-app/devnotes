@@ -1,0 +1,6 @@
+# Factory settings, read by factory/bin/*.sh and the dashboard.
+concurrency: 3       # jobs building at once
+staging: staging     # the branch every job in a release merges into
+base_port: 3000      # DEV-181 gets 3081, DEV-182 gets 3082
+max_budget_usd: 5    # per worker run, passed to claude -p
+dashboard_port: 4000

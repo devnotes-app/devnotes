@@ -30,7 +30,7 @@ Run it before you say a task is finished.
 ## Factory jobs
 - Every ticket gets a folder: factory/jobs/<KEY>-<slug>/
 - status is one of: new, needs-info, rejected,
-  accepted, specced, building, done.
+  accepted, specced, building, done, staged, blocked.
 - Never build a job unless status is specced
   and Open questions in spec.md is empty.
 - risk.json is written by intake. Never edit it by hand.
