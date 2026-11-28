@@ -1,5 +1,8 @@
 <%- include('header', { title: post.title, head }) %>
 <article>
+<% if (locals.preview) { %>
+  <p><span class="badge badge-draft">Draft preview</span></p>
+<% } %>
   <h1><%= post.title %></h1>
   <p class="meta">Slug: <%= post.slug %> · <%= post.updated_at %> · <span class="reading-time"><%= minutes %> min read</span></p>
   <p><% for (const t of tags) { %><a class="tag" href="/tags/<%= t %>"><%= t %></a><% } %></p>

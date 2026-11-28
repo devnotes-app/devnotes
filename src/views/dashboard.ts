@@ -4,7 +4,8 @@ import { tagLinks } from './tag-list';
 
 export function postRow(post: Post) {
   const badge = post.status === 'draft'
-    ? '<span class="badge badge-draft">Draft</span>' : '';
+    ? '<span class="badge badge-draft">Draft</span> '
+      + `<a class="preview" href="/dashboard/posts/${post.id}/preview">Preview</a>` : '';
   return `<tr>
     <td><a href="/dashboard/posts/${post.id}">${escapeHtml(post.title)}</a></td>
     <td>${badge}</td>
@@ -31,6 +32,7 @@ export function dashboardPage(title: string, rows: string) {
     .badge { padding: 1px 8px; border-radius: 10px; font-size: 13px; }
     .badge-draft { background: #f5a623; color: #1d1d1f; }
     .tag { color: #6ea0ff; margin-right: 6px; }
+    td a.preview { color: #6ea0ff; font-size: 13px; }
   </style>
 </head>
 <body>
