@@ -84,6 +84,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 10 Should AI be allowed to merge to main? | `ep10` | `.claude/agents/approver.md`, `factory/rules.sh` (risk rules), `make merge` with `factory/merge.sh` (approval pinned to the PR head, `make check` on the merged result in a scratch worktree, exit 3 + `needs-human` label to escalate, `gh pr merge --match-head-commit`), the `PreToolUse` Bash hook `.claude/hooks/no-merge.sh`, `tests-locked` scoped to the job's own evidence.json; the DEV-170 job (one escape function) and the DEV-174 job (tags column in the dashboard) |
 | 11 My AI factory builds a whole release while I sleep | `ep11` | `factory/config.yaml`, `factory/backlog.md`, the planner and merger agents, the factory skill (`/factory run`, `/factory run JOB`, `/factory approve`), the spine `factory/bin/jobs.sh`, `route.sh`, `checks.sh`, `make dashboard`, `make worktree-add ... BASE=staging`, `protect.sh` guarding the spine, evidence checks without a table row, and release 2026.12 (DEV-180 to DEV-189; DEV-187 is held) |
 | 12 Run your AI factory AFK, safely | `ep12` | Sandcastle (`.sandcastle/` with a Docker sandbox, `merge-to-head`, `make afk`), GitHub Actions (`ci.yml` running `make check`, `roborev.yml` from `roborev init gh-action`, `factory.yml` on the `ai-ready` label or a Jira `repository_dispatch`, `intake.yml` with a `FACTORY_TOKEN`), `protect.sh` guards `.github/` and `.sandcastle/`; the DEV-190 job (at most 5 tags per post) |
+| 13 My AI factory fixes its own bugs | `ep13` | Error reporting (`src/instrument.ts` with `@sentry/node`, `src/lib/posthog.ts` with `posthog-node`), the Sentry relay `POST /hooks/sentry` (HMAC check → `repository_dispatch` `prod-error`), the triage agent (`.claude/agents/triage.md`, `factory/triage.schema.json`), `.github/workflows/triage.yml` (`claude -p --json-schema`, one run at a time) and `factory/bin/triage-act.sh`; `intake.yml` skips `prod-error` issues; the GH-90 job (unique slugs) |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -98,6 +99,8 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
 - `make afk` needs Docker Desktop (or Podman), the image built with `npx sandcastle docker build-image`, and `.sandcastle/.env` with `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) and `GH_TOKEN` (copy `.sandcastle/.env.example`; `.env` stays gitignored).
 - The workflows in `.github/workflows/` need the repository secrets `ANTHROPIC_API_KEY` and `FACTORY_TOKEN`. `ci.yml` needs none.
 - `factory/jobs/DEV-162-draft-badge/evidence/` keeps the before and after screenshots from a real run. `report.md` and the run logs are written by `make evidence` on your machine and aren't committed.
+- Error reporting is off unless `SENTRY_DSN` / `POSTHOG_KEY` are set in `.env`. `/hooks/sentry` needs `SENTRY_CLIENT_SECRET`, `GITHUB_REPO` and `GITHUB_DISPATCH_TOKEN`.
+- `triage.yml` needs the `ANTHROPIC_API_KEY` and `FACTORY_TOKEN` secrets and the labels `prod-error`, `severity:low|medium|high`, `needs-human` and `ai-ready`.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
