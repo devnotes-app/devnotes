@@ -5,5 +5,6 @@ export function slugify(title: string, sep: '-' | '_' = '_') {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, sep)
+    .slice(0, 50)
     .replace(edges, '');
 }
