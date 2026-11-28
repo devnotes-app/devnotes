@@ -11,4 +11,6 @@ Start here. Open only the files the task needs.
 - [New lead](processes/new-lead.md): first email to draft reply
 - [Sales](processes/sales.md): new leads, what we never do
 - [Support](processes/support.md): answering clients, filing bugs
+- [FAQ](support/faq.md): approved answers for support replies
+- [Support playbook](support/playbook.md): what the support agent may do
 - [Onboarding](processes/onboarding.md): deal won to first invoice
