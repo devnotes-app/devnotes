@@ -1,0 +1,10 @@
+{
+  "job": "DEV-150-slug-length",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One pure function: src/lib/slugify.ts",
+    "No data changes: existing slugs stay as they are"
+  ],
+  "touches": ["src/lib/slugify.ts"]
+}
