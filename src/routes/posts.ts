@@ -1,5 +1,7 @@
 import { Router } from 'express';
-import { insertPost, listPublished, postBySlug, tagPost, tagsForPost, type Post } from '../db';
+import {
+  insertPost, listPublished, postBySlug, relatedPosts, tagPost, tagsForPost, type Post,
+} from '../db';
 import { slugify } from '../lib/slugify';
 import { parseTags } from '../lib/tags';
 import { readingMinutes } from '../lib/reading-time';
@@ -26,6 +28,7 @@ export function postRoutes() {
     if (!post) return res.status(404).render('404');
     res.render('post', {
       post, tags: tagsForPost(post.id), head: postHead(post), minutes: readingMinutes(post.body),
+      related: relatedPosts.all({ id: post.id }) as Post[],
     });
   });
 

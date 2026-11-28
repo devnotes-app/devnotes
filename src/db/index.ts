@@ -110,6 +110,13 @@ export const postsByTag = db.prepare(
   'SELECT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id WHERE t.tag = ? ORDER BY p.updated_at DESC',
 );
 
+// Other published posts that share a tag with this one, newest first (DEV-183).
+export const relatedPosts = db.prepare(`
+  SELECT DISTINCT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id
+  WHERE t.tag IN (SELECT tag FROM post_tags WHERE post_id = @id)
+    AND p.id != @id AND p.status = 'published'
+  ORDER BY p.updated_at DESC, p.id DESC LIMIT 3`);
+
 export const tagPost = db.prepare('INSERT OR IGNORE INTO post_tags (post_id, tag) VALUES (?, ?)');
 
 export function tagsForPost(id: number): string[] {
