@@ -11,6 +11,6 @@ dashboard_port: 4000
 build_low: sonnet
 build_medium: sonnet
 build_high: opus
-review_low: haiku
+review_low: sonnet   # not haiku: see DEV-212 in the ledger
 review_medium: sonnet
 review_high: opus
