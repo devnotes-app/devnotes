@@ -34,3 +34,11 @@ Run it before you say a task is finished.
 - Never build a job unless status is specced
   and Open questions in spec.md is empty.
 - risk.json is written by intake. Never edit it by hand.
+
+## Tests and stages
+- factory/stage says who may edit what. Only make changes it.
+- tests: the test-writer edits test/ only. Red is the goal.
+- build: test/ is locked. The implementer edits src/ only.
+- A test that looks wrong is a question for the human,
+  not something to edit. Stop and explain.
+- Final reports label every claim WROTE, RAN or OBSERVED.

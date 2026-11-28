@@ -17,7 +17,7 @@ lint: ## Lint the code
 typecheck: ## Type-check without emitting files
 	npx tsc --noEmit
 
-check: lint typecheck test ## Everything CI runs
+check: lint typecheck test tests-locked ## Everything CI runs
 	@echo "check: all gates passed"
 
 WT := ../devnotes-wt
@@ -44,3 +44,21 @@ factory-new: ## make factory-new SLUG=DEV-147-export-md
 	cp factory/templates/spec.template.md $(JOBS)/$(SLUG)/spec.md
 	echo new > $(JOBS)/$(SLUG)/status
 	@echo "created $(JOBS)/$(SLUG)"
+
+.PHONY: stage-tests stage-build tests-locked
+
+stage-tests: ## Unlock test/ for the test writer
+	@[ ! -f factory/tests-base ] || { echo "tests are locked"; exit 1; }
+	@echo tests > factory/stage
+
+stage-build: ## Lock test/ for the implementer
+	@[ ! -f factory/tests-base ] || { echo "tests are locked"; exit 1; }
+	@[ -z "$$(git status --porcelain -- test/)" ] \
+	  || { echo "commit the tests first"; exit 1; }
+	@git rev-parse HEAD > factory/tests-base
+	@echo build > factory/stage
+
+tests-locked: ## Fail if test/ changed since stage-build
+	@[ ! -f factory/tests-base ] \
+	  || git diff --quiet $$(cat factory/tests-base) -- test/ \
+	  || { echo "test/ changed after the tests were locked"; exit 1; }

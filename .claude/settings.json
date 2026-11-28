@@ -5,17 +5,15 @@
         "matcher": "Edit|Write",
         "hooks": [
           { "type": "command",
-            "command": "bash .claude/hooks/protect.sh" }
+            "command": "bash .claude/hooks/protect.sh" },
+          { "type": "command",
+            "command": "bash .claude/hooks/guard-tests.sh" }
         ]
       }
     ],
     "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "timeout": 300,
-            "command": "bash .claude/hooks/gate.sh" }
-        ]
-      }
+      { "hooks": [{ "type": "command", "timeout": 300,
+          "command": "bash .claude/hooks/gate.sh" }] }
     ]
   }
 }
