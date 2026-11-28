@@ -1,0 +1,10 @@
+{
+  "job": "DEV-185-tag-feeds",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "Reuses the DEV-182 feed builder",
+    "One read-only query, no auth or data deletion"
+  ],
+  "touches": ["src/routes/feed.ts", "src/db/index.ts", "src/views/tag.ejs"]
+}

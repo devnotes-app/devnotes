@@ -1,0 +1,10 @@
+{
+  "job": "DEV-186-draft-preview",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One link, one read-only route",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/views/dashboard.ts", "src/routes/dashboard.ts", "src/views/post.ejs"]
+}

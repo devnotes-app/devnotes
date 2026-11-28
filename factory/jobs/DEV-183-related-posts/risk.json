@@ -1,0 +1,10 @@
+{
+  "job": "DEV-183-related-posts",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One read-only query, one list in a view",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/db/index.ts", "src/routes/posts.ts", "src/views/post.ejs"]
+}

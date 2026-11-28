@@ -1,0 +1,10 @@
+{
+  "job": "DEV-181-post-search",
+  "verdict": "accept",
+  "risk": "medium",
+  "reasons": [
+    "User input reaches a SQL query (bound parameter, LIKE escaped)",
+    "New route mounted in src/server.ts"
+  ],
+  "touches": ["src/routes/search.ts", "src/db/index.ts", "src/server.ts", "src/views/search.ejs"]
+}

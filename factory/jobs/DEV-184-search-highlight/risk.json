@@ -1,0 +1,10 @@
+{
+  "job": "DEV-184-search-highlight",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One helper, one view; the title is escaped before marking",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/lib/highlight.ts", "src/views/search.ejs"]
+}

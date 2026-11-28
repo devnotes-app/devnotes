@@ -1,0 +1,10 @@
+{
+  "job": "DEV-187-purge-drafts",
+  "verdict": "accept",
+  "risk": "high",
+  "reasons": [
+    "Deletes rows from posts and post_tags",
+    "No undo once it runs"
+  ],
+  "touches": ["src/db/index.ts"]
+}

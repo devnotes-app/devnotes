@@ -1,0 +1,10 @@
+{
+  "job": "DEV-182-rss-feed",
+  "verdict": "accept",
+  "risk": "medium",
+  "reasons": [
+    "New public route mounted in src/server.ts",
+    "Post titles go into XML and must be escaped"
+  ],
+  "touches": ["src/routes/feed.ts", "src/lib/rss.ts", "src/db/index.ts", "src/server.ts", "src/views/header.ejs"]
+}

@@ -1,0 +1,10 @@
+{
+  "job": "DEV-188-dash-reading-time",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One column, an existing helper",
+    "listPosts also selects body; no data changes"
+  ],
+  "touches": ["src/views/dashboard.ts", "src/db/index.ts"]
+}
