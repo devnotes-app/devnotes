@@ -34,6 +34,11 @@
         ]
       }
     ],
+    "PostToolUse": [
+      { "matcher": "*",
+        "hooks": [{ "type": "command",
+          "command": "node .claude/hooks/audit.mjs" }] }
+    ],
     "Stop": [
       { "hooks": [{ "type": "command", "timeout": 300,
           "command": "bash .claude/hooks/gate.sh" }] }
