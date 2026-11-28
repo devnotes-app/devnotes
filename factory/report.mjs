@@ -42,9 +42,11 @@ for (const s of report?.suites ?? []) walk(s);
 const ranTest = (report?.stats?.expected ?? 0) + (report?.stats?.unexpected ?? 0) > 0;
 
 const observed = ev.checks.map((c) => {
-  const label = c.count > 0 ? `"${c.row}" has "${c.text}"` : `"${c.row}"`;
+  // A check without a row looks at the whole page.
+  const where = c.row ? `"${c.row}"` : 'page';
+  const label = c.count > 0 ? `${where} has "${c.text}"` : c.row ? where : `page, no "${c.text}"`;
   if (!ranTest) return { ok: false, line: `FAIL  ${label}: no Playwright result` };
-  const err = errors.find((m) => m.includes(c.row));
+  const err = errors.find((m) => (c.row ? m.includes(c.row) : m.includes(c.text)));
   if (!err) return { ok: true, line: `PASS  ${label}: expected ${c.count}, saw ${c.count}` };
   const saw = /Received:\s*(\d+)/.exec(err)?.[1] ?? '?';
   return { ok: false, line: `FAIL  ${label}: expected ${c.count}, saw ${saw}` };

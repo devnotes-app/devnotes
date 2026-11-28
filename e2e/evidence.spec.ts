@@ -11,8 +11,9 @@ test(`evidence ${JOB}`, async ({ page }) => {
   await page.screenshot({ path: shot, fullPage: true });
   if (STEP === 'before') return;
   for (const c of ev.checks) {
-    const row = page.getByRole('row', { name: c.row });
-    await expect.soft(row.getByText(c.text, { exact: true }))
+    // With a row: inside that table row. Without one: the whole page.
+    const scope = c.row ? page.getByRole('row', { name: c.row }) : page;
+    await expect.soft(scope.getByText(c.text, { exact: true }))
       .toHaveCount(c.count);
   }
 });
