@@ -2,6 +2,7 @@
 <article>
   <h1><%= post.title %></h1>
   <p class="meta">Slug: <%= post.slug %> · <%= post.updated_at %></p>
+  <p><% for (const t of tags) { %><a class="tag" href="/tags/<%= t %>"><%= t %></a><% } %></p>
   <%- markdown(post.body) %>
 </article>
 <%- include('footer') %>

@@ -36,6 +36,11 @@ function open(path: string): Db {
       status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
       updated_at TEXT NOT NULL DEFAULT (date('now'))
     );
+    CREATE TABLE IF NOT EXISTS post_tags (
+      post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+      tag TEXT NOT NULL,
+      PRIMARY KEY (post_id, tag)
+    );
   `);
   return db;
 }
@@ -84,6 +89,17 @@ export const listPublished = db.prepare(
   "SELECT * FROM posts WHERE status = 'published' ORDER BY updated_at DESC",
 );
 
+export const postsByTag = db.prepare(
+  'SELECT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id WHERE t.tag = ? ORDER BY p.updated_at DESC',
+);
+
+export const tagPost = db.prepare('INSERT OR IGNORE INTO post_tags (post_id, tag) VALUES (?, ?)');
+
+export function tagsForPost(id: number): string[] {
+  return (db.prepare('SELECT tag FROM post_tags WHERE post_id = ? ORDER BY tag').all(id) as { tag: string }[])
+    .map((r) => r.tag);
+}
+
 // ---- sample data, so a fresh clone has something to look at ------------
 
 function seed() {
@@ -94,14 +110,16 @@ function seed() {
   const insert = db.prepare(
     'INSERT INTO posts (slug, title, body, status, updated_at) VALUES (?, ?, ?, ?, ?)',
   );
-  const add = (title: string, body: string, status: string, updated: string) =>
-    insert.run(slugify(title), title, body, status, updated);
-  add('Hello, World!', 'First post on devnotes. Notes become posts when they are ready.', 'published', '2026-10-20');
-  add('Testing Express routes with Vitest', 'Start the app on port 0 and use fetch.', 'published', '2026-10-21');
-  add('Why I moved devnotes to TypeScript', 'Types caught a bug the tests missed.', 'published', '2026-11-03');
+  const add = (title: string, body: string, status: string, updated: string, tags: string[] = []) => {
+    const id = Number(insert.run(slugify(title), title, body, status, updated).lastInsertRowid);
+    for (const t of tags) tagPost.run(id, t);
+  };
+  add('Hello, World!', 'First post on devnotes. Notes become posts when they are ready.', 'published', '2026-10-20', ['sqlite']);
+  add('Testing Express routes with Vitest', 'Start the app on port 0 and use fetch.', 'published', '2026-10-21', ['node_js', 'testing']);
+  add('Why I moved devnotes to TypeScript', 'Types caught a bug the tests missed.', 'published', '2026-11-03', ['typescript']);
   add('A slug bug I keep meeting', 'The trim has to match the separator.', 'draft', '2026-11-09');
-  add('Streams in Node without the pain', 'Use pipeline from node:stream/promises.', 'published', '2026-11-12');
-  add('Notes on git worktrees', 'One repo, many folders, one branch each.', 'draft', '2026-11-13');
+  add('Streams in Node without the pain', 'Use pipeline from node:stream/promises.', 'published', '2026-11-12', ['node_js']);
+  add('Notes on git worktrees', 'One repo, many folders, one branch each.', 'draft', '2026-11-13', ['git']);
 }
 
 seed();

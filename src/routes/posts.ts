@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { insertPost, listPublished, postBySlug, type Post } from '../db';
+import { insertPost, listPublished, postBySlug, tagPost, tagsForPost, type Post } from '../db';
 import { slugify } from '../lib/slugify';
+import { parseTags } from '../lib/tags';
 
 export function postRoutes() {
   const router = Router();
@@ -10,17 +11,18 @@ export function postRoutes() {
   });
 
   router.post('/posts', (req, res) => {
-    const { title, body } = req.body;
+    const { title, body, tags } = req.body;
     if (typeof title !== 'string' || !slugify(title)) return res.status(400).send('A title is required.');
     const slug = slugify(title);
-    insertPost.run({ slug, title, body: typeof body === 'string' ? body : '' });
+    const info = insertPost.run({ slug, title, body: typeof body === 'string' ? body : '' });
+    for (const tag of parseTags(tags)) tagPost.run(info.lastInsertRowid, tag);
     res.redirect(`/posts/${slug}`);
   });
 
   router.get('/posts/:slug', (req, res) => {
     const post = postBySlug.get(req.params.slug) as Post | undefined;
     if (!post) return res.status(404).render('404');
-    res.render('post', { post });
+    res.render('post', { post, tags: tagsForPost(post.id) });
   });
 
   return router;

@@ -4,6 +4,7 @@ import { db } from './db';
 import { renderMarkdown } from './lib/markdown';
 import { noteRoutes } from './routes/notes';
 import { postRoutes } from './routes/posts';
+import { tagRoutes } from './routes/tags';
 
 export function createApp() {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp() {
   app.get('/', (_req, res) => res.redirect('/posts'));
   app.use(noteRoutes(db));
   app.use(postRoutes());
+  app.use(tagRoutes());
 
   app.use((_req, res) => {
     res.status(404).render('404');
