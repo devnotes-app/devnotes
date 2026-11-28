@@ -1,0 +1,7 @@
+{
+  "page": "/tags/node_js",
+  "name": "tag",
+  "checks": [
+    { "text": "Feed for this tag", "count": 1 }
+  ]
+}

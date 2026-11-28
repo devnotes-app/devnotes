@@ -106,6 +106,12 @@ export const latestPublished = db.prepare(
   "SELECT * FROM posts WHERE status = 'published' ORDER BY updated_at DESC, id DESC LIMIT 20",
 );
 
+// A tag's feed: its 20 newest published posts (DEV-185).
+export const publishedByTag = db.prepare(
+  'SELECT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id ' +
+  "WHERE t.tag = ? AND p.status = 'published' ORDER BY p.updated_at DESC, p.id DESC LIMIT 20",
+);
+
 export const postsByTag = db.prepare(
   'SELECT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id WHERE t.tag = ? ORDER BY p.updated_at DESC',
 );
