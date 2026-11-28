@@ -1,5 +1,5 @@
 # Clients
-Owner: Rizwan, updated 2026-12-01
+Owner: Rizwan, updated 2026-12-11
 
 Who we work for and what they bought. No personal data here:
 names, emails and phone numbers live in the CRM, not in git.
@@ -10,6 +10,6 @@ names, emails and phone numbers live in the CRM, not in git.
 | Northfield Dental | Solo                  | 2026-05 | blog for patients       |
 | Harbour Robotics  | Team, 14 seats, Setup | 2026-08 | yearly, renews 2027-08  |
 | Pellow and Co     | Solo                  | 2026-10 | accounting firm         |
-| Brightwave Labs   | Team, 12 seats, Setup | 2026-12 | yearly                  |
+| Brightwave Labs   | Team, 12 seats, Setup | 2026-12 | yearly, paid 2026-12-11 |
 
 Leads are not clients. Leads live in the CRM.

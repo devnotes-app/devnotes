@@ -1,5 +1,5 @@
 # Prices
-Owner: Rizwan, updated 2026-12-03
+Owner: Rizwan, updated 2026-12-11
 
 The only place prices live. Every other file links here.
 
@@ -16,3 +16,6 @@ The only place prices live. Every other file links here.
   their price for 12 months after a change.
 - Team clients who joined before 2026-12-03 pay $8 per seat
   until 2027-12-03.
+- Example, Brightwave Labs (new client, 2026-12, paid 2026-12-11):
+  Team, 12 seats, yearly: 12 x $9 x 10 months = $1,080.
+  Setup: $450. Total: $1,530.
