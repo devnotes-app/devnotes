@@ -1,6 +1,6 @@
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: help setup test lint typecheck check
+.PHONY: help setup test lint typecheck check worktree-add worktree-remove
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "%-16s %s\n", $$1, $$2 }' Makefile
@@ -19,3 +19,18 @@ typecheck: ## Type-check without emitting files
 
 check: lint typecheck test ## Everything CI runs
 	@echo "check: all gates passed"
+
+WT := ../devnotes-wt
+
+worktree-add: ## make worktree-add NAME=DEV-141-tags PORT=3001
+	@[ -n "$(NAME)" ] || { echo "NAME is required"; exit 1; }
+	@[ -n "$(PORT)" ] || { echo "PORT is required"; exit 1; }
+	git fetch origin main
+	git worktree add $(WT)/$(NAME) -b $(NAME) origin/main
+	cp .env $(WT)/$(NAME)/.env
+	sed -i.bak 's/^PORT=.*/PORT=$(PORT)/' $(WT)/$(NAME)/.env && rm $(WT)/$(NAME)/.env.bak
+	$(MAKE) -C $(WT)/$(NAME) setup
+
+worktree-remove: ## make worktree-remove NAME=DEV-141-tags
+	git worktree remove $(WT)/$(NAME)
+	git branch -d $(NAME)
