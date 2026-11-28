@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { insertPost, listPublished, postBySlug, tagPost, tagsForPost, type Post } from '../db';
 import { slugify } from '../lib/slugify';
 import { parseTags } from '../lib/tags';
+import { postHead } from '../views/post';
 
 export function postRoutes() {
   const router = Router();
@@ -22,7 +23,7 @@ export function postRoutes() {
   router.get('/posts/:slug', (req, res) => {
     const post = postBySlug.get(req.params.slug) as Post | undefined;
     if (!post) return res.status(404).render('404');
-    res.render('post', { post, tags: tagsForPost(post.id) });
+    res.render('post', { post, tags: tagsForPost(post.id), head: postHead(post) });
   });
 
   return router;

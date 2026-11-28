@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<% if (locals.head) { %>
+  <%- head %>
+<% } else { %>
   <title><%= title %> · devnotes</title>
+<% } %>
   <style>
     :root { color-scheme: light dark; --bg: #fafafa; --fg: #1d1d1f; --muted: #6b6b70; --line: #e3e3e6; --accent: #2f6feb; }
     @media (prefers-color-scheme: dark) { :root { --bg: #111214; --fg: #ececef; --muted: #9a9aa2; --line: #2a2b30; --accent: #6ea0ff; } }
