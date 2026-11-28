@@ -1,0 +1,21 @@
+{
+  "source": "PostHog, project devnotes",
+  "from": "2026-11-02",
+  "to": "2026-11-29",
+  "pageviews_total": 2510,
+  "newsletter_signups_total": 64,
+  "posts": [
+    { "path": "/posts/git_worktrees_for_parallel_agents",
+      "pageviews": 1240, "newsletter_signups": 38 },
+    { "path": "/posts/hooks_beat_prompts",
+      "pageviews": 860, "newsletter_signups": 14 },
+    { "path": "/posts/keep_the_coder_away_from_the_tests",
+      "pageviews": 410, "newsletter_signups": 12 }
+  ],
+  "referring_domains": [
+    { "domain": "news.ycombinator.com", "pageviews": 940 },
+    { "domain": "www.linkedin.com", "pageviews": 610 },
+    { "domain": "www.google.com", "pageviews": 480 },
+    { "domain": "$direct", "pageviews": 480 }
+  ]
+}
