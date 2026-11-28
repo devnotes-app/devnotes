@@ -2,7 +2,10 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['node_modules/', 'dist/', 'data/', 'test-results/', 'playwright-report/'] },
+  { ignores: [
+    'node_modules/', 'dist/', 'data/', 'test-results/', 'playwright-report/',
+    '.sandcastle/worktrees/', '.sandcastle/logs/',
+  ] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

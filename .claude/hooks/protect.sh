@@ -2,7 +2,7 @@
 # PreToolUse (Edit|Write): the agent can't edit its gate.
 file=$(grep -o '"file_path": *"[^"]*"' <<< "$(cat)")
 
-gate='Makefile|\.claude\W+(hooks|settings)'
+gate='Makefile|\.claude\W+(hooks|settings)|\.github\W|\.sandcastle\W'
 camera='e2e\W|playwright\.config|factory\W+(evidence\.sh|report\.mjs)'
 merge='factory\W+(merge|rules)\.sh|agents\W+approver\.md'
 spine='factory\W+(bin\W|config\.yaml|backlog\.md)'

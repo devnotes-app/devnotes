@@ -85,3 +85,8 @@ merge: ## Merge gate for this job's PR. Exit 3: a human decides
 
 dashboard: ## The factory dashboard on localhost:4000
 	node factory/dashboard.mjs
+
+.PHONY: afk
+
+afk: ## Run the factory AFK in a Sandcastle sandbox (Docker)
+	npx tsx .sandcastle/main.ts
