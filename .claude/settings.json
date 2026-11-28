@@ -25,6 +25,13 @@
           { "type": "command",
             "command": "bash .claude/hooks/no-send.sh" }
         ]
+      },
+      {
+        "matcher": "mcp__stripe__.*",
+        "hooks": [
+          { "type": "command",
+            "command": "bash .claude/hooks/deny-money.sh" }
+        ]
       }
     ],
     "Stop": [
