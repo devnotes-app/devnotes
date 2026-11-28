@@ -1,0 +1,10 @@
+{
+  "page": "/dashboard/posts",
+  "name": "dashboard",
+  "checks": [
+    { "row": "Notes on git worktrees",
+      "text": "Draft", "count": 1 },
+    { "row": "Streams in Node without the pain",
+      "text": "Draft", "count": 0 }
+  ]
+}
