@@ -136,3 +136,6 @@ claims: ## Every number in a marketing draft has a source
 
 ops: ## Start the HubSpot receiver: deal won -> /onboard
 	npx tsx src/ops/main.ts
+
+monday: ## The Monday one-page report: make monday [WEEK=2026-W50]
+	node factory/monday.mjs $(WEEK)
