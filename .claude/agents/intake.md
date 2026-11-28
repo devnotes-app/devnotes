@@ -17,4 +17,11 @@ Never add scope the ticket didn't ask for.
 - high: auth, sessions, migrations, deleting data, new deps
 - medium: shared modules (src/db, server.ts), 5+ files
 - low: additive, one area, covered by tests
+
+## Lane: release or fleet
+- fleet: lockfile updates inside the current version ranges, or a
+  refactor that changes no behaviour and no test. The tests that
+  already exist prove it, so it merges to main with no human review.
+- release: everything else. Unsure? release.
+Write it to risk.json as "lane".
 Write verdict.md, risk.json and status. Nothing else.

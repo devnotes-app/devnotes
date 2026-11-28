@@ -38,3 +38,12 @@ The same loop for that one job: jobs.sh start, checks.sh, merger.
 ## /factory approve
 Only when I type it: I've read the release PR and used staging.
 Run make merge on the release PR. Pass: merge it. Fail: show me.
+
+## Fleet jobs: risk.json says "lane": "fleet"
+Lockfile updates and refactors that change no behaviour. The tests
+that exist are the proof, so no human reviews them.
+- Worker: skip step 1. make stage-build locks test/ before you start.
+- Orchestrator: no merger, no staging. When checks.sh exits 0:
+  factory/bin/jobs.sh ship JOB
+  exit 0: jobs.sh merged JOB.
+  exit 1 or 3: jobs.sh blocked JOB with what it printed.

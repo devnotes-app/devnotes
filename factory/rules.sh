@@ -5,8 +5,15 @@ job=$1; range=$2
 files=$(git diff --name-only "$range")
 added=$(git diff "$range" -- src | grep '^+' || true)
 has() { grep -qE "$1" <<< "$files"; }
+lane=$(sed -n 's/.*"lane": *"\([a-z]*\)".*/\1/p' \
+  "factory/jobs/$job/risk.json" 2>/dev/null)
 
-has '^package(-lock)?\.json$' && echo "dependencies changed"
+# Fleet lane: versions may move inside their major. Nothing else.
+if has '^package(-lock)?\.json$'; then
+  [ "$lane" = fleet ] && node factory/bin/bump-only.mjs "$range" \
+    || echo "dependencies changed"
+fi
+[ "$lane" = fleet ] && has '^test/' && echo "fleet job changed tests"
 has 'auth|session|login' && echo "auth or sessions"
 has 'billing|payment|stripe' && echo "billing"
 grep -qE 'CREATE TABLE|ALTER TABLE|DROP |DELETE FROM' <<< "$added" \
