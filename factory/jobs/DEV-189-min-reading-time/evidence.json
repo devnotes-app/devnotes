@@ -1,0 +1,10 @@
+{
+  "page": "/dashboard/posts",
+  "name": "dashboard",
+  "checks": [
+    { "row": "Streams in Node without the pain",
+      "text": "1 min read", "count": 1 },
+    { "row": "Streams in Node without the pain",
+      "text": "0 min read", "count": 0 }
+  ]
+}

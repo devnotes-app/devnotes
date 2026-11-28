@@ -66,3 +66,10 @@ Run it before you say a task is finished.
 - Refused? Merge origin/main, fix, make evidence, push,
   then ask for the approver again.
 - Never merge, approve a PR or push to main yourself.
+
+## Releases
+- factory/backlog.md is the work order. A human writes it.
+  Agents never edit it.
+- The planner writes factory/plan.json. Jobs merge into staging.
+- Progress lives in each job's own status file, nowhere else.
+- Main gets one release PR. A human reviews it and the staging app.

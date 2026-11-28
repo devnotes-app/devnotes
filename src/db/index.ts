@@ -86,19 +86,42 @@ export const insertPost = db.prepare(
 export const postBySlug = db.prepare('SELECT * FROM posts WHERE slug = ?');
 
 export const listPosts = db.prepare(
-  'SELECT id, title, slug, status, updated_at FROM posts ' +
+  'SELECT id, title, slug, body, status, updated_at FROM posts ' +
   'ORDER BY updated_at DESC',
 );
 
 export const getPost = db.prepare('SELECT * FROM posts WHERE id = ?');
 
+// Published posts whose title contains the text. LIKE ignores ASCII case (DEV-181).
+export const searchPosts = db.prepare(
+  "SELECT * FROM posts WHERE status = 'published' AND title LIKE ? ESCAPE '\\' ORDER BY updated_at DESC",
+);
+
 export const listPublished = db.prepare(
   "SELECT * FROM posts WHERE status = 'published' ORDER BY updated_at DESC",
+);
+
+// The feed: the 20 newest published posts (DEV-182).
+export const latestPublished = db.prepare(
+  "SELECT * FROM posts WHERE status = 'published' ORDER BY updated_at DESC, id DESC LIMIT 20",
+);
+
+// A tag's feed: its 20 newest published posts (DEV-185).
+export const publishedByTag = db.prepare(
+  'SELECT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id ' +
+  "WHERE t.tag = ? AND p.status = 'published' ORDER BY p.updated_at DESC, p.id DESC LIMIT 20",
 );
 
 export const postsByTag = db.prepare(
   'SELECT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id WHERE t.tag = ? ORDER BY p.updated_at DESC',
 );
+
+// Other published posts that share a tag with this one, newest first (DEV-183).
+export const relatedPosts = db.prepare(`
+  SELECT DISTINCT p.* FROM posts p JOIN post_tags t ON t.post_id = p.id
+  WHERE t.tag IN (SELECT tag FROM post_tags WHERE post_id = @id)
+    AND p.id != @id AND p.status = 'published'
+  ORDER BY p.updated_at DESC, p.id DESC LIMIT 3`);
 
 export const tagPost = db.prepare('INSERT OR IGNORE INTO post_tags (post_id, tag) VALUES (?, ?)');
 

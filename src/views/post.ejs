@@ -1,8 +1,19 @@
 <%- include('header', { title: post.title, head }) %>
 <article>
+<% if (locals.preview) { %>
+  <p><span class="badge badge-draft">Draft preview</span></p>
+<% } %>
   <h1><%= post.title %></h1>
-  <p class="meta">Slug: <%= post.slug %> · <%= post.updated_at %></p>
+  <p class="meta">Slug: <%= post.slug %> · <%= post.updated_at %> · <span class="reading-time"><%= minutes %> min read</span></p>
   <p><% for (const t of tags) { %><a class="tag" href="/tags/<%= t %>"><%= t %></a><% } %></p>
   <%- markdown(post.body) %>
+<% if (locals.related?.length) { %>
+  <h2>Related</h2>
+  <ul class="items">
+  <% for (const r of related) { %>
+    <li><a href="/posts/<%= r.slug %>"><%= r.title %></a></li>
+  <% } %>
+  </ul>
+<% } %>
 </article>
 <%- include('footer') %>

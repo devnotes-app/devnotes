@@ -1,0 +1,10 @@
+{
+  "job": "DEV-189-min-reading-time",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One helper, covered by tests",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/lib/reading-time.ts"]
+}

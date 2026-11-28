@@ -1,5 +1,6 @@
 <%- include('header', { title: 'Tag: ' + tag }) %>
 <h1>Posts tagged “<%= tag %>”</h1>
+<p><a href="/tags/<%= tag %>/feed.xml">Feed for this tag</a></p>
 <ul class="items">
   <% for (const post of posts) { %>
     <li><a href="/posts/<%= post.slug %>"><%= post.title %></a> <span class="meta"><%= post.updated_at %></span></li>

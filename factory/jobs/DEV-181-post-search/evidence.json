@@ -1,0 +1,10 @@
+{
+  "page": "/search?q=node",
+  "name": "search",
+  "checks": [
+    { "row": "Streams in Node without the pain",
+      "text": "12 Nov 2026", "count": 1 },
+    { "row": "Notes on git worktrees",
+      "text": "13 Nov 2026", "count": 0 }
+  ]
+}
