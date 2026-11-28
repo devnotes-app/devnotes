@@ -1,0 +1,6 @@
+{
+  "job": "DEV-222-phone-support",
+  "verdict": "reject",
+  "risk": null,
+  "reasons": ["Out of scope: company/about.md says we don't do phone support"]
+}
