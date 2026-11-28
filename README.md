@@ -2,7 +2,7 @@
 
 devnotes is a small notes and blog web app written in Node.js and TypeScript (Express 5, SQLite through better-sqlite3, EJS views, Vitest, ESLint).
 
-It's the companion repo for the YouTube course **"AI Software Factory: Zero to Hero"**. The course builds an AI software factory around this app one episode at a time: a Makefile gate, Claude Code hooks, git worktrees, intake and spec-writer agents, a test lock, roborev reviews and Playwright evidence. Each episode's end state is an annotated git tag, so you can check out exactly what an episode shows on screen.
+It's the companion repo for the YouTube course **"AI Software Factory: Zero to Hero"**. The course builds an AI software factory around this app one episode at a time: a Makefile gate, Claude Code hooks, git worktrees, intake and spec-writer agents, a test lock, roborev reviews, Playwright evidence, and an approver with a merge gate. Each episode's end state is an annotated git tag, so you can check out exactly what an episode shows on screen.
 
 ## Requirements
 
@@ -64,7 +64,7 @@ The app creates its SQLite database at `data/devnotes.db` (gitignored) and fills
 | `/notes`, `/notes?tag=git` | notes, optionally filtered by tag |
 | `/notes/:id` | one note, Markdown rendered to HTML |
 | `/tags/:tag` | posts with a tag (from ep05) |
-| `/dashboard/posts` | every post with its status and date (from ep09) |
+| `/dashboard/posts` | every post with its status, tags and date (from ep09; tags from ep10) |
 
 ## Episodes and tags
 
@@ -79,6 +79,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 07 The AI coder can't touch the tests | `ep07` | `test-writer` and `implementer` agents, `make stage-tests`, `make stage-build`, `make tests-locked` (now part of `make check`), the `PreToolUse` hook `.claude/hooks/guard-tests.sh`, and the DEV-150 job (slugs capped at 50 characters) |
 | 08 Every commit gets an AI code review | `ep08` | `REVIEW.md`, `.roborev.toml`, `make review` (`roborev review --branch --wait`) and `make fix` (`roborev refine --max-iterations 3`); the DEV-151 job (escaped meta description on post pages) |
 | 09 Make your AI prove it works | `ep09` | Playwright (`playwright.config.ts`, `e2e/evidence.spec.ts`), `make evidence STEP=before\|after` with `factory/evidence.sh` and `factory/report.mjs` (a WROTE / RAN / OBSERVED report), an evidence rule in the Stop gate, the `/dashboard/posts` page and the DEV-162 job (Draft badge) |
+| 10 Should AI be allowed to merge to main? | `ep10` | `.claude/agents/approver.md`, `factory/rules.sh` (risk rules), `make merge` with `factory/merge.sh` (approval pinned to the PR head, `make check` on the merged result in a scratch worktree, exit 3 + `needs-human` label to escalate, `gh pr merge --match-head-commit`), the `PreToolUse` Bash hook `.claude/hooks/no-merge.sh`, `tests-locked` scoped to the job's own evidence.json; the DEV-170 job (one escape function) and the DEV-174 job (tags column in the dashboard) |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -88,12 +89,14 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
 - `make worktree-add` fetches `origin/main`, so it needs a remote called `origin` (a clone has one).
 - `make review` and `make fix` need [roborev](https://roborev.io) installed and set up with `roborev init --agent claude-code`.
 - `make evidence` needs Playwright's Chromium (`npx playwright install chromium`, part of `make setup` from ep09 on), a `.env` with a free `PORT`, and roborev for the review step in `STEP=after`. It's meant to run inside a job worktree named after the job, for example `../devnotes-wt/DEV-162-draft-badge`.
+- `make merge` needs the GitHub CLI (`gh`, logged in with `gh auth login`), a remote called `origin` on GitHub, and a `needs-human` label (`gh label create needs-human`). Run it inside the job's worktree after pushing. `approval.md` is written by the approver agent and is gitignored.
 - `factory/jobs/DEV-162-draft-badge/evidence/` keeps the before and after screenshots from a real run. `report.md` and the run logs are written by `make evidence` on your machine and aren't committed.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
 echo '{"stop_hook_active":false}' | bash .claude/hooks/gate.sh; echo "exit $?"
 echo '{"tool_name":"Edit","tool_input":{"file_path":"Makefile"}}' | bash .claude/hooks/protect.sh; echo "exit $?"
+echo '{"tool_input":{"command":"gh pr merge 1"}}' | bash .claude/hooks/no-merge.sh; echo "exit $?"
 ```
 
 ## License
