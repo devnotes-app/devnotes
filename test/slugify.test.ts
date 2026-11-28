@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { slugify } from '../src/lib/slugify';
 
 describe('slugify', () => {
-  it('joins words with dashes', () => {
-    expect(slugify('Hello, World!')).toBe('hello-world');
+  it('joins words with underscores', () => {
+    expect(slugify('Hello, World!')).toBe('hello_world');
   });
   it('drops accents', () => {
-    expect(slugify('Café Notes')).toBe('cafe-notes');
+    expect(slugify('Café Notes')).toBe('cafe_notes');
   });
 });
