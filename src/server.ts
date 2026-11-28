@@ -9,6 +9,7 @@ import { noteRoutes } from './routes/notes';
 import { postRoutes } from './routes/posts';
 import { tagRoutes } from './routes/tags';
 import { dashboardRoutes } from './routes/dashboard';
+import { hookRoutes } from './routes/hooks';
 import { feedRoutes } from './routes/feed';
 import { searchRoutes } from './routes/search';
 
@@ -24,6 +25,7 @@ export function createApp() {
   app.use(postRoutes());
   app.use(tagRoutes());
   app.use(dashboardRoutes());
+  app.use(hookRoutes());
   app.use(feedRoutes());
   app.use(searchRoutes());
 

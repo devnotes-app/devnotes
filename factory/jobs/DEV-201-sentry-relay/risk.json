@@ -1,0 +1,10 @@
+{
+  "job": "DEV-201-sentry-relay",
+  "verdict": "accept",
+  "risk": "medium",
+  "reasons": [
+    "new public endpoint",
+    "holds a secret"
+  ],
+  "touches": ["src/routes/hooks.ts", "src/server.ts"]
+}
