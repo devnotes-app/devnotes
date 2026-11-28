@@ -1,4 +1,5 @@
-import { escapeHtml, formatDate } from '../lib/html';
+import { formatDate } from '../lib/dates';
+import { escapeHtml } from '../lib/html';
 import type { Post } from '../db';
 import { readingMinutes } from '../lib/reading-time';
 import { tagLinks } from './tag-list';

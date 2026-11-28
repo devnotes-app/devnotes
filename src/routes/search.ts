@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { searchPosts, type Post } from '../db';
-import { formatDate } from '../lib/html';
+import { formatDate } from '../lib/dates';
 import { highlight } from '../lib/highlight';
 
 // % and _ are LIKE wildcards: escape them so they match themselves.

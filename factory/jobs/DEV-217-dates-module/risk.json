@@ -1,0 +1,11 @@
+{
+  "job": "DEV-217-dates-module",
+  "verdict": "accept",
+  "risk": "low",
+  "lane": "fleet",
+  "reasons": [
+    "Refactor with no behaviour change",
+    "Proven by make check: no test changes"
+  ],
+  "touches": ["src/lib/dates.ts", "src/lib/html.ts", "src/views/dashboard.ts", "src/routes/search.ts"]
+}
