@@ -1,0 +1,10 @@
+{
+  "job": "DEV-148-google-signin",
+  "verdict": "accept",
+  "risk": "high",
+  "reasons": [
+    "Changes auth and session handling",
+    "Needs a new OAuth dependency",
+    "Needs a client secret in .env"
+  ]
+}

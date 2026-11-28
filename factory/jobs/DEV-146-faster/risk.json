@@ -1,0 +1,10 @@
+{
+  "job": "DEV-146-faster",
+  "verdict": "accept",
+  "risk": "high",
+  "reasons": [
+    "Likely fix adds an index to the notes table: a migration",
+    "Touches the shared module src/db"
+  ],
+  "touches": ["src/db/index.ts"]
+}

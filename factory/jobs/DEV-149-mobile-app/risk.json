@@ -1,0 +1,6 @@
+{
+  "job": "DEV-149-mobile-app",
+  "verdict": "reject",
+  "risk": null,
+  "reasons": ["Too big for one job: split into separate tickets"]
+}

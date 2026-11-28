@@ -1,0 +1,11 @@
+{
+  "job": "DEV-147-export-md",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "Additive: one new route, no schema change",
+    "Reuses slugify for the filename",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/routes/notes.ts", "src/views/note.ejs"]
+}
