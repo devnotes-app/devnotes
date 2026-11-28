@@ -27,6 +27,13 @@
         ]
       },
       {
+        "matcher": "mcp__.*",
+        "hooks": [
+          { "type": "command",
+            "command": "bash .claude/hooks/no-publish.sh" }
+        ]
+      },
+      {
         "matcher": "mcp__stripe__.*",
         "hooks": [
           { "type": "command",
