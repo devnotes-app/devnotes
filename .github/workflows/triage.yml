@@ -1,0 +1,38 @@
+name: triage
+on:
+  repository_dispatch:
+    types: [prod-error]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm install -g @anthropic-ai/claude-code
+      - name: Signal
+        env:
+          SIGNAL: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          mkdir -p factory/triage
+          printf '%s\n' "$SIGNAL" > factory/triage/signal.json
+      - name: Triage agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude -p "Use the triage agent on factory/triage/." \
+            --json-schema "$(cat factory/triage.schema.json)" \
+            --output-format json --allowedTools "Read,Grep,Glob" \
+            --max-turns 15 --max-budget-usd 1 > out.json
+          jq .structured_output out.json | tee triage.json
+      - name: Act on the decision
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_TOKEN }}  # so ai-ready starts factory.yml
+        run: bash factory/bin/triage-act.sh triage.json

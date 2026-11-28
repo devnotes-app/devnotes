@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 factory/jobs/*/approval.md
 factory/jobs/*/run/
+factory/triage/

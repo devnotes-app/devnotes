@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "decision": { "enum": ["new", "duplicate", "noise"] },
+    "duplicate_of": { "type": "integer" },
+    "severity": { "enum": ["low", "medium", "high"] },
+    "title": { "type": "string", "maxLength": 70 },
+    "body": { "type": "string" },
+    "reason": { "type": "string" }
+  },
+  "required": ["decision", "severity", "title", "body", "reason"],
+  "additionalProperties": false
+}
