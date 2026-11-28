@@ -18,6 +18,13 @@
           { "type": "command",
             "command": "bash .claude/hooks/no-merge.sh" }
         ]
+      },
+      {
+        "matcher": "Bash|mcp__.*",
+        "hooks": [
+          { "type": "command",
+            "command": "bash .claude/hooks/no-send.sh" }
+        ]
       }
     ],
     "Stop": [
