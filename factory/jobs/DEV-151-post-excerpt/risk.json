@@ -1,0 +1,10 @@
+{
+  "job": "DEV-151-post-excerpt",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One view helper, no data changes",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/views/post.ts", "src/routes/posts.ts", "src/views/header.ejs"]
+}
