@@ -1,0 +1,10 @@
+{
+  "job": "DEV-170-one-escape",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "Rename only, no behaviour change",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/lib/html.ts", "src/views/dashboard.ts", "src/routes/dashboard.ts"]
+}
