@@ -86,7 +86,7 @@ export const insertPost = db.prepare(
 export const postBySlug = db.prepare('SELECT * FROM posts WHERE slug = ?');
 
 export const listPosts = db.prepare(
-  'SELECT id, title, slug, updated_at FROM posts ' +
+  'SELECT id, title, slug, status, updated_at FROM posts ' +
   'ORDER BY updated_at DESC',
 );
 
