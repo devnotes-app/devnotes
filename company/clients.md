@@ -10,5 +10,6 @@ names, emails and phone numbers live in the CRM, not in git.
 | Northfield Dental | Solo                  | 2026-05 | blog for patients       |
 | Harbour Robotics  | Team, 14 seats, Setup | 2026-08 | yearly, renews 2027-08  |
 | Pellow and Co     | Solo                  | 2026-10 | accounting firm         |
+| Brightwave Labs   | Team, 12 seats, Setup | 2026-12 | yearly                  |
 
 Leads are not clients. Leads live in the CRM.
