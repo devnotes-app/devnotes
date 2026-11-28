@@ -1,6 +1,6 @@
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new evidence
+.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new evidence merge
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "%-16s %s\n", $$1, $$2 }' Makefile
@@ -63,7 +63,7 @@ stage-build: ## Lock test/ for the implementer
 tests-locked: ## Fail if test/ or evidence.json changed
 	@[ ! -f factory/tests-base ] \
 	  || git diff --quiet $$(cat factory/tests-base) -- \
-	     test/ 'factory/jobs/*/evidence.json' \
+	     test/ factory/jobs/$(JOB)/evidence.json \
 	  || { echo "tests changed after they were locked"; exit 1; }
 
 .PHONY: review fix
@@ -78,3 +78,6 @@ JOB ?= $(notdir $(CURDIR))
 
 evidence: ## Screenshots + report: STEP=before|after
 	bash factory/evidence.sh $(JOB) $(or $(STEP),after)
+
+merge: ## Merge gate for this job's PR. Exit 3: a human decides
+	bash factory/merge.sh $(JOB)

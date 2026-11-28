@@ -9,6 +9,13 @@
           { "type": "command",
             "command": "bash .claude/hooks/guard-tests.sh" }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command",
+            "command": "bash .claude/hooks/no-merge.sh" }
+        ]
       }
     ],
     "Stop": [

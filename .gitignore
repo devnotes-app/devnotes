@@ -8,3 +8,4 @@ factory/stage
 factory/tests-base
 test-results/
 playwright-report/
+factory/jobs/*/approval.md

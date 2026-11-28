@@ -56,3 +56,13 @@ Run it before you say a task is finished.
 - WROTE comes from git. RAN comes from exit codes.
 - OBSERVED comes from screenshots and Playwright checks.
 - No PASS for the latest src/ commit means the job is not done.
+
+## Merging
+- Only make merge merges, run in the job's worktree.
+- Push first. The approver reviews the pushed head.
+- approval.md is pinned to that head. New commit, new approval.
+- make merge runs make check on the merged result, then the
+  risk rules in factory/rules.sh. Exit 3 means a human decides.
+- Refused? Merge origin/main, fix, make evidence, push,
+  then ask for the approver again.
+- Never merge, approve a PR or push to main yourself.
