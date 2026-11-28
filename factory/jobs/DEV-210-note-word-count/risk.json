@@ -1,0 +1,11 @@
+{
+  "job": "DEV-210-note-word-count",
+  "verdict": "accept",
+  "risk": "low",
+  "lane": "release",
+  "reasons": [
+    "Additive: one view, covered by new tests",
+    "Visible change: a human checks it on staging"
+  ],
+  "touches": ["src/views/note.ejs", "src/lib/words.ts"]
+}

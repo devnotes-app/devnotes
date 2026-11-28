@@ -1,0 +1,11 @@
+{
+  "job": "DEV-213-post-nav",
+  "verdict": "accept",
+  "risk": "low",
+  "lane": "release",
+  "reasons": [
+    "Additive: one view and one query, covered by new tests",
+    "Visible change: a human checks it on staging"
+  ],
+  "touches": ["src/routes/posts.ts", "src/db/index.ts", "src/views/post.ejs"]
+}

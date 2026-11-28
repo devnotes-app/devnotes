@@ -1,0 +1,11 @@
+{
+  "job": "DEV-211-tag-index",
+  "verdict": "accept",
+  "risk": "low",
+  "lane": "release",
+  "reasons": [
+    "Additive: one new route, covered by new tests",
+    "Visible change: a human checks it on staging"
+  ],
+  "touches": ["src/routes/tags.ts", "src/db/index.ts", "src/views/tags.ejs"]
+}

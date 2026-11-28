@@ -1,0 +1,11 @@
+{
+  "job": "DEV-216-rename-slugify",
+  "verdict": "accept",
+  "risk": "low",
+  "lane": "fleet",
+  "reasons": [
+    "Refactor with no behaviour change",
+    "Proven by make check: no test changes"
+  ],
+  "touches": ["src/lib/slugify.ts", "src/routes/posts.ts"]
+}
