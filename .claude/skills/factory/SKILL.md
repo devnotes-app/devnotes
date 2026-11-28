@@ -25,11 +25,12 @@ Never merge, push, or touch another job's folder.
      background task: factory/bin/jobs.sh start JOB
    - When one finishes, run factory/bin/checks.sh JOB.
      exit 0: the merger agent, then jobs.sh staged JOB.
-     Then tick the job in factory/backlog.md.
      exit 1: jobs.sh blocked JOB with the FAIL lines.
      exit 3: stop. Start nothing new. Show me what it printed.
 5. Push staging. Open one PR, staging into main, titled
    "Release <release>", with jobs.sh list in the body. Stop.
+Never edit files in this checkout yourself. Only the merger and
+jobs.sh commit here. Progress lives in each job's status file.
 
 ## /factory run JOB, in the main checkout
 The same loop for that one job: jobs.sh start, checks.sh, merger.
