@@ -1,4 +1,4 @@
-import { esc, formatDate } from '../lib/html';
+import { escapeHtml, formatDate } from '../lib/html';
 import type { Post } from '../db';
 import { tagLinks } from './tag-list';
 
@@ -6,7 +6,7 @@ export function postRow(post: Post) {
   const badge = post.status === 'draft'
     ? '<span class="badge badge-draft">Draft</span>' : '';
   return `<tr>
-    <td><a href="/dashboard/posts/${post.id}">${esc(post.title)}</a></td>
+    <td><a href="/dashboard/posts/${post.id}">${escapeHtml(post.title)}</a></td>
     <td>${badge}</td>
     <td>${tagLinks(post.id)}</td>
     <td>${formatDate(post.updated_at)}</td>
@@ -19,7 +19,7 @@ export function dashboardPage(title: string, rows: string) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(title)} · devnotes</title>
+  <title>${escapeHtml(title)} · devnotes</title>
   <style>
     body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #111214; color: #ececef; }
     header { padding: 14px 24px; border-bottom: 1px solid #2a2b30; }
@@ -36,7 +36,7 @@ export function dashboardPage(title: string, rows: string) {
 <body>
 <header><strong>devnotes</strong> · Dashboard <a href="/posts">View site</a></header>
 <main>
-  <h1>${esc(title)}</h1>
+  <h1>${escapeHtml(title)}</h1>
   <table>
     <thead><tr>
       <th>Title</th>
