@@ -2,7 +2,7 @@
 
 devnotes is a small notes and blog web app written in Node.js and TypeScript (Express 5, SQLite through better-sqlite3, EJS views, Vitest, ESLint).
 
-It's the companion repo for the YouTube course **"AI Software Factory: Zero to Hero"**. The course builds an AI software factory around this app one episode at a time: a Makefile gate, Claude Code hooks, git worktrees, intake and spec-writer agents, a test lock, roborev reviews, Playwright evidence, an approver with a merge gate, a release factory that builds a whole work order in parallel, and AFK runs in a Sandcastle sandbox and GitHub Actions. Each episode's end state is an annotated git tag, so you can check out exactly what an episode shows on screen.
+It's the companion repo for the YouTube course **"AI Software Factory: Zero to Hero"**. The course builds an AI software factory around this app one episode at a time: a Makefile gate, Claude Code hooks, git worktrees, intake and spec-writer agents, a test lock, roborev reviews, Playwright evidence, an approver with a merge gate, a release factory that builds a whole work order in parallel, AFK runs in a Sandcastle sandbox and GitHub Actions, production errors that become tickets, cost metrics and a fleet lane, and, from Season 2, a company brain in `company/` that every agent reads. Each episode's end state is an annotated git tag, so you can check out exactly what an episode shows on screen.
 
 ## Requirements
 
@@ -86,6 +86,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 12 Run your AI factory AFK, safely | `ep12` | Sandcastle (`.sandcastle/` with a Docker sandbox, `merge-to-head`, `make afk`), GitHub Actions (`ci.yml` running `make check`, `roborev.yml` from `roborev init gh-action`, `factory.yml` on the `ai-ready` label or a Jira `repository_dispatch`, `intake.yml` with a `FACTORY_TOKEN`), `protect.sh` guards `.github/` and `.sandcastle/`; the DEV-190 job (at most 5 tags per post) |
 | 13 My AI factory fixes its own bugs | `ep13` | Error reporting (`src/instrument.ts` with `@sentry/node`, `src/lib/posthog.ts` with `posthog-node`), the Sentry relay `POST /hooks/sentry` (HMAC check → `repository_dispatch` `prod-error`), the triage agent (`.claude/agents/triage.md`, `factory/triage.schema.json`), `.github/workflows/triage.yml` (`claude -p --json-schema`, one run at a time) and `factory/bin/triage-act.sh`; `intake.yml` skips `prod-error` issues; the GH-90 job (unique slugs) |
 | 14 What my AI software factory really costs | `ep14` | A ledger of every worker run (`factory/ledger.csv`, written by `jobs.sh`; `factory/ledger.example.csv` holds this episode's rows), `make metrics` (cost per finished job), rework counts from the Stop gate and `make review` (`factory/bin/event.sh`), `max_turns` next to `max_budget_usd`, risk-based model routing (`factory/bin/model.sh`, `build_*`/`review_*` in `config.yaml`, `model: inherit` for the builders, `roborev review --model`), `post_commit_batch_size`, and a fleet lane (`"lane": "fleet"` from intake, `jobs.sh ship`, the `bump-only.mjs` rule in `rules.sh`); the DEV-215 and DEV-217 fleet jobs |
+| 15 I gave my AI agents a company brain | `ep15` | `company/` (index, about, prices, clients, voice, approvals, processes/new-lead, support, onboarding), an AGENTS.md "Company brain" section, `CLAUDE.md` imports `company/approvals.md`, the `brain` skill, the `PreToolUse` hook `.claude/hooks/brain-guard.sh` (company/ only on a `brain/` branch), `make brain-check` (`factory/bin/brain-check.sh`, part of `make check`), intake reads `company/about.md`; DEV-221 (Team price change through a PR) and DEV-222 (rejected: phone support) |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -109,7 +110,12 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
 echo '{"stop_hook_active":false}' | bash .claude/hooks/gate.sh; echo "exit $?"
 echo '{"tool_name":"Edit","tool_input":{"file_path":"Makefile"}}' | bash .claude/hooks/protect.sh; echo "exit $?"
 echo '{"tool_input":{"command":"gh pr merge 1"}}' | bash .claude/hooks/no-merge.sh; echo "exit $?"
+echo '{"tool_name":"Edit","tool_input":{"file_path":".claude/agents/triage.md"}}' | bash .claude/hooks/protect.sh; echo "exit $?"
+echo '{"tool_name":"Edit","tool_input":{"file_path":"company/prices.md"}}' | bash .claude/hooks/brain-guard.sh; echo "exit $?"
+bash factory/bin/brain-check.sh
 ```
+
+`company/` describes devnotes as a small hosted product for the course. Replace it with your own business; keep personal data out of git.
 
 ## License
 
