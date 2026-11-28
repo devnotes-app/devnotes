@@ -90,6 +90,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 16 My AI sales team works while I sleep | `ep16` | HubSpot over its remote MCP server (local `claude mcp add`, OAuth connector), `sales/gmail-draft.mjs` (Gmail `users.drafts.create` only) and `make draft`, the `PreToolUse` hook `.claude/hooks/no-send.sh` on `Bash|mcp__.*` with `test/no-send.test.ts`, `company/processes/sales.md`, the `/sales` skill and `make sales` |
 | 17 AI runs my marketing, I just approve | `ep17` | the `marketer` agent, the `/marketing` skill (`week`, `sync`), `make claims` (`factory/bin/claims.mjs`) inside `make check`, `marketing/` (insights, drafts, `calendar.md`), `no-send.sh` also blocks schedule tools |
 | 18 Deal signed → project ready | `ep18` | `src/ops/` HubSpot webhook receiver (`X-HubSpot-Signature` over the raw body, once per deal) and `make ops`, `test/ops-receiver.test.ts`, the `/onboard` skill (Jira epic + tasks from `company/processes/onboarding.md`, a Gmail draft through `make draft`, a Stripe draft invoice), the `PreToolUse` hook `.claude/hooks/deny-money.sh` on `mcp__stripe__.*` |
+| 19 An AI support agent that knows my business | `ep19` | `company/support/faq.md` and `playbook.md`, the `support` agent (HubSpot help desk tickets → `DRAFT REPLY` notes with a source, escalations, Jira bugs labelled `factory` for `factory.yml`), the `PostToolUse` audit hook `.claude/hooks/audit.mjs` (every tool call to `logs/audit/<date>.jsonl`, gitignored) with `test/audit.test.ts`, `protect.sh` guards `logs/audit`; DEV-261 (search misses `über` vs `Über`) is filed, not fixed |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -113,6 +114,7 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
   `Register-ScheduledTask -TaskName devnotes-sales -Action $a -Trigger $t`
 - `/marketing week` and `/marketing sync` need the PostHog (`https://mcp.posthog.com/mcp`), HubSpot and Atlassian (`https://mcp.atlassian.com/v2/mcp`) MCP servers added with `claude mcp add --transport http` and signed in with `/mcp`. `make claims` needs only Node.
 - `make ops` needs a HubSpot account with Data Hub Professional or Enterprise (for the workflow's Send a webhook action), a HubSpot app's client secret in `HUBSPOT_APP_SECRET`, an HTTPS address that reaches the receiver in `OPS_PUBLIC_URL`, and Claude Code on the same machine with the hubspot (episode 16), atlassian and stripe MCP servers added and signed in with `/mcp`. Use a Stripe restricted key in test mode with Customers and Invoices write, Products and Prices read, everything else none.
+- The `support` agent needs the HubSpot help desk (Service Hub Pro or Enterprise) and the HubSpot and Atlassian MCP servers added as `hubspot` and `atlassian`. Sending a bug to the factory needs a Jira Automation rule that calls `repository_dispatch` (`jira-ready`) when the `factory` label is added. The audit hook needs only Node.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
@@ -123,6 +125,7 @@ echo '{"tool_name":"Edit","tool_input":{"file_path":".claude/agents/triage.md"}}
 echo '{"tool_name":"Edit","tool_input":{"file_path":"company/prices.md"}}' | bash .claude/hooks/brain-guard.sh; echo "exit $?"
 echo '{"tool_name":"mcp__gmail__send_message","tool_input":{}}' | bash .claude/hooks/no-send.sh; echo "exit $?"
 echo '{"tool_name":"mcp__stripe__finalize_invoice"}' | bash .claude/hooks/deny-money.sh; echo "exit $?"
+echo '{"tool_name":"Glob","tool_input":{"pattern":"*.md"}}' | node .claude/hooks/audit.mjs; echo "exit $?"
 bash factory/bin/brain-check.sh
 ```
 
