@@ -18,7 +18,7 @@ lint: ## Lint the code
 typecheck: ## Type-check without emitting files
 	npx tsc --noEmit
 
-check: lint typecheck test tests-locked brain-check ## Everything CI runs
+check: lint typecheck test tests-locked brain-check claims ## Everything CI runs
 	@echo "check: all gates passed"
 
 brain-check: ## The company brain: indexed, owned, one price list
@@ -116,3 +116,8 @@ sales: ## Sales desk: new HubSpot leads -> Gmail drafts
 draft: ## make draft LEAD=<contact id>: one Gmail draft, never sent
 	@[ -n "$(LEAD)" ] || { echo "LEAD is required"; exit 1; }
 	node --env-file=.env sales/gmail-draft.mjs sales/out/$(LEAD)/draft.md
+
+.PHONY: claims
+
+claims: ## Every number in a marketing draft has a source
+	node factory/bin/claims.mjs
