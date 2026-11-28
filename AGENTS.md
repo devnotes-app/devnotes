@@ -99,3 +99,14 @@ Run it before you say a task is finished.
 - Every prod-error fix starts with a test that fails
   the way production did.
 - Severity high never gets ai-ready. A human decides.
+
+## Company brain
+- company/ is the business: prices, clients, processes, voice.
+- Business facts come from company/, never from memory.
+  Start at company/index.md. Cite the file you used.
+- Not in company/? Say "Not in the brain" and ask. Never guess
+  a price, a date or a promise.
+- company/ changes only on a brain/<KEY>-<topic> branch,
+  through a PR a human merges. One fact, one file.
+- Nothing leaves the company without a human. Agents draft;
+  people send. company/approvals.md says who approves what.

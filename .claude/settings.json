@@ -7,7 +7,9 @@
           { "type": "command",
             "command": "bash .claude/hooks/protect.sh" },
           { "type": "command",
-            "command": "bash .claude/hooks/guard-tests.sh" }
+            "command": "bash .claude/hooks/guard-tests.sh" },
+          { "type": "command",
+            "command": "bash .claude/hooks/brain-guard.sh" }
         ]
       },
       {

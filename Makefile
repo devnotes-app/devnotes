@@ -1,6 +1,6 @@
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: help setup test lint typecheck check worktree-add worktree-remove factory-new evidence merge dashboard
+.PHONY: help setup test lint typecheck check brain-check worktree-add worktree-remove factory-new evidence merge dashboard
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "%-16s %s\n", $$1, $$2 }' Makefile
@@ -18,8 +18,11 @@ lint: ## Lint the code
 typecheck: ## Type-check without emitting files
 	npx tsc --noEmit
 
-check: lint typecheck test tests-locked ## Everything CI runs
+check: lint typecheck test tests-locked brain-check ## Everything CI runs
 	@echo "check: all gates passed"
+
+brain-check: ## The company brain: indexed, owned, one price list
+	bash factory/bin/brain-check.sh
 
 WT := ../devnotes-wt
 BASE ?= origin/main
