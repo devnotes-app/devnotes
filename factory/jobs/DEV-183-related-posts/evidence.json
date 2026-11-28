@@ -1,0 +1,7 @@
+{
+  "page": "/posts/streams_in_node_without_the_pain",
+  "name": "post",
+  "checks": [
+    { "text": "Testing Express routes with Vitest", "count": 1 }
+  ]
+}
