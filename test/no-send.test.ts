@@ -23,6 +23,9 @@ describe('no-send hook', () => {
   it('blocks an MCP tool that enrolls a sequence', () => {
     expect(hook('mcp__hubspot__enroll_sequence', {})).toBe(2);
   });
+  it('blocks an MCP tool that schedules a post', () => {
+    expect(hook('mcp__social__schedule_post', {})).toBe(2);
+  });
   it("blocks Gmail's send endpoint from the shell", () => {
     const cmd = `curl -X POST ${GMAIL}/drafts/send`;
     expect(hook('Bash', { command: cmd })).toBe(2);

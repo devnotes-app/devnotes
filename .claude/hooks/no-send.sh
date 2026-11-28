@@ -3,8 +3,8 @@
 input=$(cat)
 tool=$(grep -o '"tool_name": *"[^"]*"' <<< "$input" | cut -d'"' -f4)
 
-# Any tool that sends, enrolls, publishes or changes subscriptions
-if grep -qiE 'send|enroll|publish|subscri' <<< "$tool"; then
+# Any tool that sends, schedules, enrolls, publishes or changes subscriptions
+if grep -qiE 'send|schedule|enroll|publish|subscri' <<< "$tool"; then
   echo "Blocked: $tool. Agents draft. A human sends." >&2
   exit 2
 fi
