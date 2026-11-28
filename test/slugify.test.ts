@@ -8,4 +8,7 @@ describe('slugify', () => {
   it('drops accents', () => {
     expect(slugify('Café Notes')).toBe('cafe_notes');
   });
+  it('uses a dash when asked', () => {
+    expect(slugify('Hello, World!', '-')).toBe('hello-world');
+  });
 });
