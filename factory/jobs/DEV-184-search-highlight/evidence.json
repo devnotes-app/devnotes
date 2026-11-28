@@ -1,0 +1,8 @@
+{
+  "page": "/search?q=node",
+  "name": "search",
+  "checks": [
+    { "row": "Streams in Node without the pain",
+      "text": "Node", "count": 1 }
+  ]
+}
