@@ -88,6 +88,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 14 What my AI software factory really costs | `ep14` | A ledger of every worker run (`factory/ledger.csv`, written by `jobs.sh`; `factory/ledger.example.csv` holds this episode's rows), `make metrics` (cost per finished job), rework counts from the Stop gate and `make review` (`factory/bin/event.sh`), `max_turns` next to `max_budget_usd`, risk-based model routing (`factory/bin/model.sh`, `build_*`/`review_*` in `config.yaml`, `model: inherit` for the builders, `roborev review --model`), `post_commit_batch_size`, and a fleet lane (`"lane": "fleet"` from intake, `jobs.sh ship`, the `bump-only.mjs` rule in `rules.sh`); the DEV-215 and DEV-217 fleet jobs |
 | 15 I gave my AI agents a company brain | `ep15` | `company/` (index, about, prices, clients, voice, approvals, processes/new-lead, support, onboarding), an AGENTS.md "Company brain" section, `CLAUDE.md` imports `company/approvals.md`, the `brain` skill, the `PreToolUse` hook `.claude/hooks/brain-guard.sh` (company/ only on a `brain/` branch), `make brain-check` (`factory/bin/brain-check.sh`, part of `make check`), intake reads `company/about.md`; DEV-221 (Team price change through a PR) and DEV-222 (rejected: phone support) |
 | 16 My AI sales team works while I sleep | `ep16` | HubSpot over its remote MCP server (local `claude mcp add`, OAuth connector), `sales/gmail-draft.mjs` (Gmail `users.drafts.create` only) and `make draft`, the `PreToolUse` hook `.claude/hooks/no-send.sh` on `Bash|mcp__.*` with `test/no-send.test.ts`, `company/processes/sales.md`, the `/sales` skill and `make sales` |
+| 17 AI runs my marketing, I just approve | `ep17` | the `marketer` agent, the `/marketing` skill (`week`, `sync`), `make claims` (`factory/bin/claims.mjs`) inside `make check`, `marketing/` (insights, drafts, `calendar.md`), `no-send.sh` also blocks schedule tools |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -109,6 +110,7 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
   `$a = New-ScheduledTaskAction -Execute make -Argument sales -WorkingDirectory $PWD`
   `$t = New-ScheduledTaskTrigger -Daily -At 2am`
   `Register-ScheduledTask -TaskName devnotes-sales -Action $a -Trigger $t`
+- `/marketing week` and `/marketing sync` need the PostHog (`https://mcp.posthog.com/mcp`), HubSpot and Atlassian (`https://mcp.atlassian.com/v2/mcp`) MCP servers added with `claude mcp add --transport http` and signed in with `/mcp`. `make claims` needs only Node.
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
