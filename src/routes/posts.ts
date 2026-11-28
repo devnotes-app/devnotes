@@ -17,7 +17,7 @@ export function postRoutes() {
   router.post('/posts', (req, res) => {
     const { title, body, tags } = req.body;
     if (typeof title !== 'string' || !slugify(title)) return res.status(400).send('A title is required.');
-    const slug = slugify(title);
+    const slug = uniqueSlug(slugify(title));
     const info = insertPost.run({ slug, title, body: typeof body === 'string' ? body : '' });
     for (const tag of parseTags(tags)) tagPost.run(info.lastInsertRowid, tag);
     res.redirect(`/posts/${slug}`);
@@ -33,4 +33,11 @@ export function postRoutes() {
   });
 
   return router;
+}
+
+// "Hello World" and "Hello, World!" share a slug. The second gets _2 (GH-90).
+function uniqueSlug(base: string): string {
+  let slug = base;
+  for (let n = 2; postBySlug.get(slug); n++) slug = `${base}_${n}`;
+  return slug;
 }
