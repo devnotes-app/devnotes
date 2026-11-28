@@ -1,0 +1,10 @@
+{
+  "job": "DEV-200-error-reporting",
+  "verdict": "accept",
+  "risk": "medium",
+  "reasons": [
+    "new dependencies",
+    "touches src/server.ts"
+  ],
+  "touches": ["package.json", "src/instrument.ts", "src/lib/posthog.ts", "src/server.ts"]
+}
