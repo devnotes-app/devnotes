@@ -14,7 +14,12 @@ export default tseslint.config(
     },
   },
   {
-    files: ['factory/**/*.mjs'],
-    languageOptions: { globals: { process: 'readonly', console: 'readonly' } },
+    files: ['factory/**/*.mjs', 'sales/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly', console: 'readonly', fetch: 'readonly',
+        URLSearchParams: 'readonly', Buffer: 'readonly',
+      },
+    },
   },
 );

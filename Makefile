@@ -102,3 +102,9 @@ LEDGER ?= factory/ledger.csv
 
 metrics: ## Cost, time and rework per job, from the ledger
 	@node factory/metrics.mjs $(LEDGER)
+
+.PHONY: draft
+
+draft: ## make draft LEAD=<contact id>: one Gmail draft, never sent
+	@[ -n "$(LEAD)" ] || { echo "LEAD is required"; exit 1; }
+	node --env-file=.env sales/gmail-draft.mjs sales/out/$(LEAD)/draft.md
