@@ -1,0 +1,13 @@
+# The devnotes company brain
+Owner: Rizwan, updated 2026-12-01
+
+Start here. Open only the files the task needs.
+
+- [About](about.md): who we are, who we serve, what we don't do
+- [Prices](prices.md): plans and discounts. The only price list
+- [Clients](clients.md): who bought what. No personal data
+- [Voice](voice.md): how we write
+- [Approvals](approvals.md): what needs a human. Always loaded
+- [New lead](processes/new-lead.md): first email to draft reply
+- [Support](processes/support.md): answering clients, filing bugs
+- [Onboarding](processes/onboarding.md): deal won to first invoice
