@@ -1,0 +1,10 @@
+{
+  "job": "DEV-174-dashboard-tags",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "Additive: one column, an existing query",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/views/dashboard.ts"]
+}
