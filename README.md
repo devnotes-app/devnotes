@@ -87,6 +87,7 @@ Check out any episode's state with `git checkout ep05` (and `git checkout main` 
 | 13 My AI factory fixes its own bugs | `ep13` | Error reporting (`src/instrument.ts` with `@sentry/node`, `src/lib/posthog.ts` with `posthog-node`), the Sentry relay `POST /hooks/sentry` (HMAC check → `repository_dispatch` `prod-error`), the triage agent (`.claude/agents/triage.md`, `factory/triage.schema.json`), `.github/workflows/triage.yml` (`claude -p --json-schema`, one run at a time) and `factory/bin/triage-act.sh`; `intake.yml` skips `prod-error` issues; the GH-90 job (unique slugs) |
 | 14 What my AI software factory really costs | `ep14` | A ledger of every worker run (`factory/ledger.csv`, written by `jobs.sh`; `factory/ledger.example.csv` holds this episode's rows), `make metrics` (cost per finished job), rework counts from the Stop gate and `make review` (`factory/bin/event.sh`), `max_turns` next to `max_budget_usd`, risk-based model routing (`factory/bin/model.sh`, `build_*`/`review_*` in `config.yaml`, `model: inherit` for the builders, `roborev review --model`), `post_commit_batch_size`, and a fleet lane (`"lane": "fleet"` from intake, `jobs.sh ship`, the `bump-only.mjs` rule in `rules.sh`); the DEV-215 and DEV-217 fleet jobs |
 | 15 I gave my AI agents a company brain | `ep15` | `company/` (index, about, prices, clients, voice, approvals, processes/new-lead, support, onboarding), an AGENTS.md "Company brain" section, `CLAUDE.md` imports `company/approvals.md`, the `brain` skill, the `PreToolUse` hook `.claude/hooks/brain-guard.sh` (company/ only on a `brain/` branch), `make brain-check` (`factory/bin/brain-check.sh`, part of `make check`), intake reads `company/about.md`; DEV-221 (Team price change through a PR) and DEV-222 (rejected: phone support) |
+| 16 My AI sales team works while I sleep | `ep16` | HubSpot over its remote MCP server (local `claude mcp add`, OAuth connector), `sales/gmail-draft.mjs` (Gmail `users.drafts.create` only) and `make draft`, the `PreToolUse` hook `.claude/hooks/no-send.sh` on `Bash|mcp__.*` with `test/no-send.test.ts`, `company/processes/sales.md`, the `/sales` skill and `make sales` |
 
 Episodes 01 and 02 are concept episodes with no code of their own; the first commit in this repo is the app as episode 03 finds it, before any factory files.
 
@@ -104,6 +105,10 @@ Episodes 01 and 02 are concept episodes with no code of their own; the first com
 - Error reporting is off unless `SENTRY_DSN` / `POSTHOG_KEY` are set in `.env`. `/hooks/sentry` needs `SENTRY_CLIENT_SECRET`, `GITHUB_REPO` and `GITHUB_DISPATCH_TOKEN`.
 - `triage.yml` needs the `ANTHROPIC_API_KEY` and `FACTORY_TOKEN` secrets and the labels `prod-error`, `severity:low|medium|high`, `needs-human` and `ai-ready`.
 - `make metrics` needs only Node; on a fresh clone run `make metrics LEDGER=factory/ledger.example.csv`. `jobs.sh ship` needs `gh` (logged in), Claude Code and roborev, like `make merge`.
+- `make sales` needs Claude Code with the HubSpot MCP server added (`claude mcp add --transport http --client-id <ID> --client-secret --callback-port 8080 hubspot https://mcp.hubspot.com`, then `/mcp`) and the `GMAIL_*` values in `.env`. To run it nightly on Windows:
+  `$a = New-ScheduledTaskAction -Execute make -Argument sales -WorkingDirectory $PWD`
+  `$t = New-ScheduledTaskTrigger -Daily -At 2am`
+  `Register-ScheduledTask -TaskName devnotes-sales -Action $a -Trigger $t`
 - The hooks and agents under `.claude/` are read by [Claude Code](https://claude.com/claude-code). The hook scripts are plain bash, so you can test them without Claude Code:
 
 ```bash
@@ -112,6 +117,7 @@ echo '{"tool_name":"Edit","tool_input":{"file_path":"Makefile"}}' | bash .claude
 echo '{"tool_input":{"command":"gh pr merge 1"}}' | bash .claude/hooks/no-merge.sh; echo "exit $?"
 echo '{"tool_name":"Edit","tool_input":{"file_path":".claude/agents/triage.md"}}' | bash .claude/hooks/protect.sh; echo "exit $?"
 echo '{"tool_name":"Edit","tool_input":{"file_path":"company/prices.md"}}' | bash .claude/hooks/brain-guard.sh; echo "exit $?"
+echo '{"tool_name":"mcp__gmail__send_message","tool_input":{}}' | bash .claude/hooks/no-send.sh; echo "exit $?"
 bash factory/bin/brain-check.sh
 ```
 
