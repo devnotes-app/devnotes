@@ -1,0 +1,10 @@
+{
+  "page": "/dashboard/posts",
+  "name": "dashboard",
+  "checks": [
+    { "row": "Notes on git worktrees",
+      "text": "git", "count": 1 },
+    { "row": "A slug bug I keep meeting",
+      "text": "git", "count": 0 }
+  ]
+}
