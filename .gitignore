@@ -14,3 +14,4 @@ factory/triage/
 factory/ledger.csv
 factory/jobs/*/events
 sales/out/
+ops/deals/

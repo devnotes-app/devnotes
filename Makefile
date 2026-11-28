@@ -121,3 +121,8 @@ draft: ## make draft LEAD=<contact id>: one Gmail draft, never sent
 
 claims: ## Every number in a marketing draft has a source
 	node factory/bin/claims.mjs
+
+.PHONY: ops
+
+ops: ## Start the HubSpot receiver: deal won -> /onboard
+	npx tsx src/ops/main.ts
