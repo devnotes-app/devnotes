@@ -1,0 +1,10 @@
+{
+  "job": "DEV-162-draft-badge",
+  "verdict": "accept",
+  "risk": "low",
+  "reasons": [
+    "One view, one query, no data changes",
+    "No auth, data deletion or new dependencies"
+  ],
+  "touches": ["src/views/dashboard.ts", "src/db/index.ts"]
+}
