@@ -2,8 +2,11 @@ import { esc, formatDate } from '../lib/html';
 import type { Post } from '../db';
 
 export function postRow(post: Post) {
+  const badge = post.status === 'draft'
+    ? '<span class="badge badge-draft">Draft</span>' : '';
   return `<tr>
     <td><a href="/dashboard/posts/${post.id}">${esc(post.title)}</a></td>
+    <td>${badge}</td>
     <td>${formatDate(post.updated_at)}</td>
   </tr>`;
 }
@@ -34,6 +37,7 @@ export function dashboardPage(title: string, rows: string) {
   <table>
     <thead><tr>
       <th>Title</th>
+      <th>Status</th>
       <th>Updated</th>
     </tr></thead>
     <tbody>${rows}</tbody>
